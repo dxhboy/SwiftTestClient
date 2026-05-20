@@ -1,0 +1,12 @@
+2025-10-16 20:00:22,044 - root - INFO - 日志系统初始化完成，日志文件: logs\ui_automation_20251016_200022.log
+2025-10-16 20:00:23,595 - root - INFO - 测试会话开始
+2025-10-16 20:00:23,598 - utils.webdriver_manager - INFO - WebDriver 文件将下载到: D:\python\SwiftTestClient\webdrivers
+2025-10-16 20:00:23,599 - utils.webdriver_manager - INFO - 日志文件将保存到: D:\python\SwiftTestClient\logs
+2025-10-16 20:00:23,601 - test_executor - INFO - 读取配置文件: D:\python\SwiftTestClient\ui_automation\utils\config.ini
+2025-10-16 20:00:23,604 - test_executor - INFO - 原始配置内容: {'browser': 'chrome', 'headless': False, 'use_webdriver_manager': False, 'implicit_wait': 8, 'window_size': '1920,1080', 'webdriver_dir': 'webdrivers'}
+2025-10-16 20:00:23,605 - test_executor - INFO - 最终浏览器配置: {'browser': 'chrome', 'headless': False, 'use_webdriver_manager': False, 'implicit_wait': 8, 'window_size': '1920,1080', 'webdriver_dir': 'webdrivers'}
+2025-10-16 20:00:23,605 - utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-16 20:00:23,606 - utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-16 20:00:25,653 - utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-16 20:00:25,669 - test_executor - INFO - 打开基础URL: https://vntg-test.pammsystem.com
+2025-10-16 20:00:33,484 - root - INFO - 测试会话结束，退出状态: 2

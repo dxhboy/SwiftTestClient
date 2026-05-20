@@ -1,0 +1,13 @@
+{
+    "webdriver": {
+        "browser": "chrome",
+        "headless": true,
+        "use_webdriver_manager": false,
+        "driver_path": "\"webdrivers\"",
+        "implicit_wait": 8,
+        "window_size": [
+            1920,
+            1080
+        ]
+    }
+}

@@ -1,0 +1,254 @@
+2025-10-16 10:28:07,489 - utils.webdriver_manager - INFO - WebDriver 文件将下载到: D:\python\SwiftTestClient\execution_webdrivers
+2025-10-16 10:28:07,489 - utils.webdriver_manager - INFO - 日志文件将保存到: D:\python\SwiftTestClient\logs
+2025-10-16 10:28:07,689 - utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-16 10:28:07,689 - utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-16 10:28:18,907 - utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-16 10:28:52,667 - utils.webdriver_manager - INFO - 浏览器驱动已退出
+2025-10-16 11:04:52,732 - utils.webdriver_manager - INFO - WebDriver 文件将下载到: D:\python\SwiftTestClient\webdrivers
+2025-10-16 11:04:52,734 - utils.webdriver_manager - INFO - 日志文件将保存到: D:\python\SwiftTestClient\logs
+2025-10-16 11:04:52,934 - utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-16 11:04:52,934 - utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-16 11:04:55,927 - utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-16 11:05:35,153 - utils.webdriver_manager - INFO - 浏览器驱动已退出
+2025-10-16 11:05:35,170 - utils.webdriver_manager - INFO - WebDriver 文件将下载到: D:\python\SwiftTestClient\webdrivers
+2025-10-16 11:05:35,170 - utils.webdriver_manager - INFO - 日志文件将保存到: D:\python\SwiftTestClient\logs
+2025-10-16 11:05:35,185 - utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-16 11:05:35,185 - utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-16 11:05:38,514 - utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-16 11:24:17,641 - utils.webdriver_manager - INFO - WebDriver 文件将下载到: D:\python\SwiftTestClient\webdrivers
+2025-10-16 11:24:17,641 - utils.webdriver_manager - INFO - 日志文件将保存到: D:\python\SwiftTestClient\logs
+2025-10-16 11:24:17,648 - utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-16 11:24:17,648 - utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-16 11:24:19,860 - utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-16 11:24:56,757 - utils.webdriver_manager - INFO - 浏览器驱动已退出
+2025-10-16 11:24:56,764 - utils.webdriver_manager - INFO - WebDriver 文件将下载到: D:\python\SwiftTestClient\webdrivers
+2025-10-16 11:24:56,764 - utils.webdriver_manager - INFO - 日志文件将保存到: D:\python\SwiftTestClient\logs
+2025-10-16 11:24:56,768 - utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-16 11:24:56,768 - utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-16 11:24:59,012 - utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-16 11:25:33,761 - utils.webdriver_manager - INFO - 浏览器驱动已退出
+2025-10-16 11:40:14,902 - utils.webdriver_manager - INFO - WebDriver 文件将下载到: D:\python\SwiftTestClient\webdrivers
+2025-10-16 11:40:14,902 - utils.webdriver_manager - INFO - 日志文件将保存到: D:\python\SwiftTestClient\logs
+2025-10-16 11:40:14,908 - utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-16 11:40:14,909 - utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-16 11:40:20,959 - utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-16 11:41:00,366 - utils.webdriver_manager - INFO - 浏览器驱动已退出
+2025-10-16 11:41:00,373 - utils.webdriver_manager - INFO - WebDriver 文件将下载到: D:\python\SwiftTestClient\webdrivers
+2025-10-16 11:41:00,373 - utils.webdriver_manager - INFO - 日志文件将保存到: D:\python\SwiftTestClient\logs
+2025-10-16 11:41:00,376 - utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-16 11:41:00,376 - utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-16 11:41:02,378 - utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-16 11:41:49,611 - utils.webdriver_manager - INFO - 浏览器驱动已退出
+2025-10-16 11:48:03,319 - utils.webdriver_manager - INFO - WebDriver 文件将下载到: D:\python\SwiftTestClient\webdrivers
+2025-10-16 11:48:03,319 - utils.webdriver_manager - INFO - 日志文件将保存到: D:\python\SwiftTestClient\logs
+2025-10-16 11:48:03,326 - utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-16 11:48:03,326 - utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-16 11:48:05,446 - utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-16 11:48:42,365 - utils.webdriver_manager - INFO - 浏览器驱动已退出
+2025-10-16 11:48:42,370 - utils.webdriver_manager - INFO - WebDriver 文件将下载到: D:\python\SwiftTestClient\webdrivers
+2025-10-16 11:48:42,370 - utils.webdriver_manager - INFO - 日志文件将保存到: D:\python\SwiftTestClient\logs
+2025-10-16 11:48:42,374 - utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-16 11:48:42,374 - utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-16 11:55:03,195 - utils.webdriver_manager - INFO - WebDriver 文件将下载到: D:\python\SwiftTestClient\webdrivers
+2025-10-16 11:55:03,195 - utils.webdriver_manager - INFO - 日志文件将保存到: D:\python\SwiftTestClient\logs
+2025-10-16 11:55:03,202 - utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-16 11:55:03,202 - utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-16 11:55:04,657 - utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-16 11:56:14,049 - utils.webdriver_manager - INFO - WebDriver 文件将下载到: D:\python\SwiftTestClient\webdrivers
+2025-10-16 11:56:14,049 - utils.webdriver_manager - INFO - 日志文件将保存到: D:\python\SwiftTestClient\logs
+2025-10-16 11:56:14,056 - utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-16 11:56:14,056 - utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-16 11:56:16,327 - utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-16 11:57:37,788 - utils.webdriver_manager - INFO - 浏览器驱动已退出
+2025-10-16 18:03:25,580 - utils.webdriver_manager - INFO - WebDriver 文件将下载到: D:\python\SwiftTestClient\webdrivers
+2025-10-16 18:03:25,580 - utils.webdriver_manager - INFO - 日志文件将保存到: D:\python\SwiftTestClient\logs
+2025-10-16 18:03:25,588 - utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-16 18:03:25,588 - utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-16 18:03:28,554 - utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-16 18:04:36,883 - utils.webdriver_manager - INFO - 浏览器驱动已退出
+2025-10-16 18:20:56,620 - utils.webdriver_manager - INFO - WebDriver 文件将下载到: D:\python\SwiftTestClient\webdrivers
+2025-10-16 18:20:56,620 - utils.webdriver_manager - INFO - 日志文件将保存到: D:\python\SwiftTestClient\logs
+2025-10-16 18:20:56,629 - utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-16 18:20:56,630 - utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-16 18:21:03,366 - utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-16 18:22:05,685 - utils.webdriver_manager - INFO - 浏览器驱动已退出
+2025-10-16 18:22:29,991 - utils.webdriver_manager - INFO - WebDriver 文件将下载到: D:\python\SwiftTestClient\webdrivers
+2025-10-16 18:22:29,991 - utils.webdriver_manager - INFO - 日志文件将保存到: D:\python\SwiftTestClient\logs
+2025-10-16 18:22:29,999 - utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-16 18:22:29,999 - utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-16 18:22:32,147 - utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-16 18:23:21,288 - utils.webdriver_manager - INFO - 浏览器驱动已退出
+2025-10-16 18:23:23,293 - utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-16 18:23:23,293 - utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-16 18:23:25,391 - utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-16 18:24:12,604 - utils.webdriver_manager - INFO - 浏览器驱动已退出
+2025-10-16 18:24:14,613 - utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-16 18:24:14,614 - utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-16 18:24:16,865 - utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-16 18:24:44,751 - utils.webdriver_manager - INFO - 浏览器驱动已退出
+2025-10-16 18:26:27,412 - utils.webdriver_manager - INFO - WebDriver 文件将下载到: D:\python\SwiftTestClient\webdrivers
+2025-10-16 18:26:27,413 - utils.webdriver_manager - INFO - 日志文件将保存到: D:\python\SwiftTestClient\logs
+2025-10-16 18:26:27,420 - utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-16 18:26:27,420 - utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-16 18:26:29,690 - utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-16 18:28:01,638 - utils.webdriver_manager - INFO - 浏览器驱动已退出
+2025-10-16 18:28:16,895 - utils.webdriver_manager - INFO - WebDriver 文件将下载到: D:\python\SwiftTestClient\webdrivers
+2025-10-16 18:28:16,895 - utils.webdriver_manager - INFO - 日志文件将保存到: D:\python\SwiftTestClient\logs
+2025-10-16 18:28:16,909 - utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-16 18:28:16,909 - utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-16 18:28:19,017 - utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-16 18:29:50,829 - utils.webdriver_manager - INFO - 浏览器驱动已退出
+2025-10-16 19:28:40,267 - utils.webdriver_manager - INFO - WebDriver 文件将下载到: D:\python\SwiftTestClient\webdrivers
+2025-10-16 19:28:40,267 - utils.webdriver_manager - INFO - 日志文件将保存到: D:\python\SwiftTestClient\logs
+2025-10-16 19:28:40,275 - utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-16 19:28:40,275 - utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-16 19:28:47,163 - utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-16 19:29:37,054 - utils.webdriver_manager - INFO - 浏览器驱动已退出
+2025-10-16 19:29:39,065 - utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-16 19:29:39,066 - utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-16 19:29:41,370 - utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-16 19:30:52,114 - utils.webdriver_manager - INFO - 浏览器驱动已退出
+2025-10-16 19:30:54,125 - utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-16 19:30:54,126 - utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-16 19:30:56,181 - utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-16 19:31:01,928 - utils.webdriver_manager - INFO - 浏览器驱动已退出
+2025-10-16 19:36:14,212 - utils.webdriver_manager - INFO - WebDriver 文件将下载到: D:\python\SwiftTestClient\webdrivers
+2025-10-16 19:36:14,212 - utils.webdriver_manager - INFO - 日志文件将保存到: D:\python\SwiftTestClient\logs
+2025-10-16 19:36:14,218 - utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-16 19:36:14,218 - utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-16 19:36:16,306 - utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-16 19:37:05,786 - utils.webdriver_manager - INFO - 浏览器驱动已退出
+2025-10-16 19:37:07,798 - utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-16 19:37:07,798 - utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-16 19:37:09,878 - utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-16 19:38:20,145 - utils.webdriver_manager - INFO - 浏览器驱动已退出
+2025-10-16 19:45:54,076 - utils.webdriver_manager - INFO - WebDriver 文件将下载到: D:\python\SwiftTestClient\webdrivers
+2025-10-16 19:45:54,076 - utils.webdriver_manager - INFO - 日志文件将保存到: D:\python\SwiftTestClient\logs
+2025-10-16 19:45:54,085 - utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-16 19:45:54,085 - utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-16 19:45:56,165 - utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-16 19:46:41,900 - utils.webdriver_manager - INFO - 浏览器驱动已退出
+2025-10-16 19:46:43,912 - utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-16 19:46:43,912 - utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-16 19:46:46,005 - utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-16 19:57:26,921 - utils.webdriver_manager - INFO - WebDriver 文件将下载到: D:\python\SwiftTestClient\webdrivers
+2025-10-16 19:57:26,921 - utils.webdriver_manager - INFO - 日志文件将保存到: D:\python\SwiftTestClient\logs
+2025-10-16 19:57:26,928 - utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-16 19:57:26,928 - utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-16 19:57:29,031 - utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-16 19:59:19,861 - utils.webdriver_manager - INFO - 浏览器驱动已退出
+2025-10-16 20:00:23,598 - utils.webdriver_manager - INFO - WebDriver 文件将下载到: D:\python\SwiftTestClient\webdrivers
+2025-10-16 20:00:23,599 - utils.webdriver_manager - INFO - 日志文件将保存到: D:\python\SwiftTestClient\logs
+2025-10-16 20:00:23,605 - utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-16 20:00:23,606 - utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-16 20:00:25,653 - utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-16 20:04:32,829 - utils.webdriver_manager - INFO - WebDriver 文件将下载到: D:\python\SwiftTestClient\webdrivers
+2025-10-16 20:04:32,830 - utils.webdriver_manager - INFO - 日志文件将保存到: D:\python\SwiftTestClient\logs
+2025-10-16 20:04:32,838 - utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-16 20:04:32,838 - utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-16 20:04:35,821 - utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-16 20:06:09,268 - utils.webdriver_manager - INFO - 浏览器驱动已退出
+2025-10-16 20:06:11,274 - utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-16 20:06:11,274 - utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-16 20:06:13,373 - utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-16 20:07:02,398 - utils.webdriver_manager - INFO - 浏览器驱动已退出
+2025-10-16 20:17:48,804 - utils.webdriver_manager - INFO - WebDriver 文件将下载到: D:\python\SwiftTestClient\webdrivers
+2025-10-16 20:17:48,804 - utils.webdriver_manager - INFO - 日志文件将保存到: D:\python\SwiftTestClient\logs
+2025-10-16 20:17:48,814 - utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-16 20:17:48,814 - utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-16 20:17:50,942 - utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-16 20:19:23,232 - utils.webdriver_manager - INFO - 浏览器驱动已退出
+2025-10-16 20:19:25,250 - utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-16 20:19:25,251 - utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-16 20:19:27,391 - utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-16 20:20:15,273 - utils.webdriver_manager - INFO - 浏览器驱动已退出
+2025-10-16 20:58:58,925 - utils.webdriver_manager - INFO - WebDriver 文件将下载到: D:\python\SwiftTestClient\webdrivers
+2025-10-16 20:58:58,925 - utils.webdriver_manager - INFO - 日志文件将保存到: D:\python\SwiftTestClient\logs
+2025-10-16 20:58:58,940 - utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-16 20:58:58,940 - utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-16 20:59:05,262 - utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-16 21:00:38,841 - utils.webdriver_manager - INFO - 浏览器驱动已退出
+2025-10-16 21:00:40,856 - utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-16 21:00:40,856 - utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-16 21:00:42,898 - utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-16 21:01:28,570 - utils.webdriver_manager - INFO - 浏览器驱动已退出
+2025-10-16 21:08:27,479 - utils.webdriver_manager - INFO - WebDriver 文件将下载到: D:\python\SwiftTestClient\webdrivers
+2025-10-16 21:08:27,480 - utils.webdriver_manager - INFO - 日志文件将保存到: D:\python\SwiftTestClient\logs
+2025-10-16 21:08:27,499 - utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-16 21:08:27,499 - utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-16 21:08:30,596 - utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-16 21:10:04,177 - utils.webdriver_manager - INFO - 浏览器驱动已退出
+2025-10-16 21:10:06,191 - utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-16 21:10:06,191 - utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-16 21:10:08,452 - utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-16 21:10:56,019 - utils.webdriver_manager - INFO - 浏览器驱动已退出
+2025-10-16 21:19:36,577 - utils.webdriver_manager - INFO - WebDriver 文件将下载到: D:\python\SwiftTestClient\webdrivers
+2025-10-16 21:19:36,577 - utils.webdriver_manager - INFO - 日志文件将保存到: D:\python\SwiftTestClient\logs
+2025-10-16 21:19:36,593 - utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-16 21:19:36,593 - utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-16 21:19:38,626 - utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-16 21:21:10,795 - utils.webdriver_manager - INFO - 浏览器驱动已退出
+2025-10-16 21:21:12,800 - utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-16 21:21:12,800 - utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-16 21:21:14,843 - utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-16 21:22:02,386 - utils.webdriver_manager - INFO - 浏览器驱动已退出
+2025-10-17 22:55:14,081 - ui_automation.utils.webdriver_manager - INFO - WebDriver 文件将下载到: D:\python\SwiftTestClient\webdrivers
+2025-10-17 22:55:14,081 - ui_automation.utils.webdriver_manager - INFO - 日志文件将保存到: D:\python\SwiftTestClient\logs
+2025-10-17 22:55:14,088 - ui_automation.utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-17 22:55:14,089 - ui_automation.utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-17 22:55:21,413 - ui_automation.utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-17 22:56:57,092 - ui_automation.utils.webdriver_manager - INFO - 浏览器驱动已退出
+2025-10-17 22:56:59,099 - ui_automation.utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-17 22:56:59,099 - ui_automation.utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-17 22:57:01,214 - ui_automation.utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-17 22:57:48,118 - ui_automation.utils.webdriver_manager - INFO - 浏览器驱动已退出
+2025-10-22 08:51:27,850 - ui_automation.utils.webdriver_manager - INFO - WebDriver 文件将下载到: D:\python\SwiftTestClient\webdrivers
+2025-10-22 08:51:27,851 - ui_automation.utils.webdriver_manager - INFO - 日志文件将保存到: D:\python\SwiftTestClient\logs
+2025-10-22 08:51:27,868 - ui_automation.utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-22 08:51:27,868 - ui_automation.utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-22 08:51:36,107 - ui_automation.utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-22 08:53:11,224 - ui_automation.utils.webdriver_manager - INFO - 浏览器驱动已退出
+2025-10-22 08:53:13,233 - ui_automation.utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-22 08:53:13,233 - ui_automation.utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-22 08:53:24,928 - ui_automation.utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-22 08:54:12,310 - ui_automation.utils.webdriver_manager - INFO - 浏览器驱动已退出
+2025-10-22 09:32:17,488 - ui_automation.utils.webdriver_manager - INFO - WebDriver 文件将下载到: D:\python\SwiftTestClient\webdrivers
+2025-10-22 09:32:17,488 - ui_automation.utils.webdriver_manager - INFO - 日志文件将保存到: D:\python\SwiftTestClient\logs
+2025-10-22 09:32:17,502 - ui_automation.utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-22 09:32:17,502 - ui_automation.utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-22 09:32:20,188 - ui_automation.utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-22 09:33:52,871 - ui_automation.utils.webdriver_manager - INFO - 浏览器驱动已退出
+2025-10-22 09:33:54,876 - ui_automation.utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-22 09:33:54,876 - ui_automation.utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-22 09:33:57,085 - ui_automation.utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-22 09:34:44,519 - ui_automation.utils.webdriver_manager - INFO - 浏览器驱动已退出
+2025-10-22 09:48:53,758 - ui_automation.utils.webdriver_manager - INFO - WebDriver 文件将下载到: D:\python\SwiftTestClient\webdrivers
+2025-10-22 09:48:53,758 - ui_automation.utils.webdriver_manager - INFO - 日志文件将保存到: D:\python\SwiftTestClient\logs
+2025-10-22 09:48:53,772 - ui_automation.utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-22 09:48:53,772 - ui_automation.utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-22 09:48:55,842 - ui_automation.utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-22 09:50:29,033 - ui_automation.utils.webdriver_manager - INFO - 浏览器驱动已退出
+2025-10-22 09:50:31,039 - ui_automation.utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-22 09:50:31,039 - ui_automation.utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-22 09:50:33,174 - ui_automation.utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-22 09:51:18,643 - ui_automation.utils.webdriver_manager - INFO - 浏览器驱动已退出
+2025-10-23 09:02:04,655 - ui_automation.utils.webdriver_manager - INFO - WebDriver 文件将下载到: D:\python\SwiftTestClient\webdrivers
+2025-10-23 09:02:04,655 - ui_automation.utils.webdriver_manager - INFO - 日志文件将保存到: D:\python\SwiftTestClient\logs
+2025-10-23 09:02:04,685 - ui_automation.utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-23 09:02:04,685 - ui_automation.utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-23 09:02:12,988 - ui_automation.utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-23 09:03:48,298 - ui_automation.utils.webdriver_manager - INFO - 浏览器驱动已退出
+2025-10-23 09:03:50,305 - ui_automation.utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-23 09:03:50,306 - ui_automation.utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-23 09:03:52,322 - ui_automation.utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-23 09:04:39,006 - ui_automation.utils.webdriver_manager - INFO - 浏览器驱动已退出
+2025-10-23 09:49:00,524 - ui_automation.utils.webdriver_manager - INFO - WebDriver 文件将下载到: D:\python\SwiftTestClient\webdrivers
+2025-10-23 09:49:00,525 - ui_automation.utils.webdriver_manager - INFO - 日志文件将保存到: D:\python\SwiftTestClient\logs
+2025-10-23 09:49:00,551 - ui_automation.utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-23 09:49:00,551 - ui_automation.utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-23 09:49:02,602 - ui_automation.utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-23 09:50:35,280 - ui_automation.utils.webdriver_manager - INFO - 浏览器驱动已退出
+2025-10-23 09:50:37,288 - ui_automation.utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-23 09:50:37,288 - ui_automation.utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-23 09:50:39,193 - ui_automation.utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-23 09:51:26,347 - ui_automation.utils.webdriver_manager - INFO - 浏览器驱动已退出

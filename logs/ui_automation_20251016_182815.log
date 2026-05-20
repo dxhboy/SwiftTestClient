@@ -1,0 +1,126 @@
+2025-10-16 18:28:15,451 - root - INFO - 日志系统初始化完成，日志文件: logs\ui_automation_20251016_182815.log
+2025-10-16 18:28:16,892 - root - INFO - 测试会话开始
+2025-10-16 18:28:16,895 - utils.webdriver_manager - INFO - WebDriver 文件将下载到: D:\python\SwiftTestClient\webdrivers
+2025-10-16 18:28:16,895 - utils.webdriver_manager - INFO - 日志文件将保存到: D:\python\SwiftTestClient\logs
+2025-10-16 18:28:16,898 - test_executor - INFO - 读取配置文件: D:\python\SwiftTestClient\ui_automation\utils\config.ini
+2025-10-16 18:28:16,901 - test_executor - INFO - 原始配置内容: {'browser': 'chrome', 'headless': False, 'use_webdriver_manager': False, 'implicit_wait': 8, 'window_size': '1920,1080', 'webdriver_dir': 'webdrivers'}
+2025-10-16 18:28:16,908 - test_executor - INFO - 最终浏览器配置: {'browser': 'chrome', 'headless': False, 'use_webdriver_manager': False, 'implicit_wait': 8, 'window_size': '1920,1080', 'webdriver_dir': 'webdrivers'}
+2025-10-16 18:28:16,909 - utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-16 18:28:16,909 - utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-16 18:28:19,017 - utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-16 18:28:19,020 - test_executor - INFO - 打开基础URL: https://vntg-test.pammsystem.com
+2025-10-16 18:28:44,043 - test_executor - INFO - 开始执行测试用例: test001 - 打开百度
+2025-10-16 18:28:44,044 - page_objects.base_page - INFO - 执行步骤: 输入用户名, 类型: S1, 定位: id="username", 数据: vntg_admin
+2025-10-16 18:28:44,044 - page_objects.base_page - INFO - 步骤执行前等待 2 秒
+2025-10-16 18:28:46,192 - page_objects.base_page - INFO - 步骤执行成功: 输入用户名
+2025-10-16 18:28:46,193 - page_objects.base_page - INFO - 执行步骤: 输入密码, 类型: S1, 定位: id="password122", 数据: 4jX2Ex!AtfGJ
+2025-10-16 18:28:46,193 - page_objects.base_page - INFO - 步骤执行前等待 2 秒
+2025-10-16 18:29:04,809 - page_objects.base_page - ERROR - 等待元素超时: id="password122" (超时时间: 15秒)
+2025-10-16 18:29:04,810 - page_objects.base_page - ERROR - 步骤执行失败: 输入密码, 错误: Message: 
+Stacktrace:
+	GetHandleVerifier [0x0x7ff71f54e9e5+80021]
+	GetHandleVerifier [0x0x7ff71f54ea40+80112]
+	(No symbol) [0x0x7ff71f2d060f]
+	(No symbol) [0x0x7ff71f328854]
+	(No symbol) [0x0x7ff71f328b1c]
+	(No symbol) [0x0x7ff71f37c927]
+	(No symbol) [0x0x7ff71f35126f]
+	(No symbol) [0x0x7ff71f37968a]
+	(No symbol) [0x0x7ff71f351003]
+	(No symbol) [0x0x7ff71f3195d1]
+	(No symbol) [0x0x7ff71f31a3f3]
+	GetHandleVerifier [0x0x7ff71f80dd8d+2960445]
+	GetHandleVerifier [0x0x7ff71f80804a+2936570]
+	GetHandleVerifier [0x0x7ff71f828a87+3070263]
+	GetHandleVerifier [0x0x7ff71f5684ce+185214]
+	GetHandleVerifier [0x0x7ff71f56ff1f+216527]
+	GetHandleVerifier [0x0x7ff71f557c24+117460]
+	GetHandleVerifier [0x0x7ff71f557ddf+117903]
+	GetHandleVerifier [0x0x7ff71f53dcb8+11112]
+	BaseThreadInitThunk [0x0x7ffe4b45e8d7+23]
+	RtlUserThreadStart [0x0x7ffe4c1cc53c+44]
+
+2025-10-16 18:29:04,964 - page_objects.base_page - INFO - 截图保存: screenshots\error_输入密码.png
+2025-10-16 18:29:04,964 - test_executor - ERROR - 测试用例执行失败: test001, 错误: Message: 
+Stacktrace:
+	GetHandleVerifier [0x0x7ff71f54e9e5+80021]
+	GetHandleVerifier [0x0x7ff71f54ea40+80112]
+	(No symbol) [0x0x7ff71f2d060f]
+	(No symbol) [0x0x7ff71f328854]
+	(No symbol) [0x0x7ff71f328b1c]
+	(No symbol) [0x0x7ff71f37c927]
+	(No symbol) [0x0x7ff71f35126f]
+	(No symbol) [0x0x7ff71f37968a]
+	(No symbol) [0x0x7ff71f351003]
+	(No symbol) [0x0x7ff71f3195d1]
+	(No symbol) [0x0x7ff71f31a3f3]
+	GetHandleVerifier [0x0x7ff71f80dd8d+2960445]
+	GetHandleVerifier [0x0x7ff71f80804a+2936570]
+	GetHandleVerifier [0x0x7ff71f828a87+3070263]
+	GetHandleVerifier [0x0x7ff71f5684ce+185214]
+	GetHandleVerifier [0x0x7ff71f56ff1f+216527]
+	GetHandleVerifier [0x0x7ff71f557c24+117460]
+	GetHandleVerifier [0x0x7ff71f557ddf+117903]
+	GetHandleVerifier [0x0x7ff71f53dcb8+11112]
+	BaseThreadInitThunk [0x0x7ffe4b45e8d7+23]
+	RtlUserThreadStart [0x0x7ffe4c1cc53c+44]
+
+2025-10-16 18:29:05,119 - test_executor - INFO - 错误截图已保存: logs\screenshot_error_test001_1760610544.png
+2025-10-16 18:29:05,576 - test_executor - INFO - 开始执行测试用例: test002 - demo
+2025-10-16 18:29:05,577 - test_executor - INFO - 用例 test002 配置为重新打开基础URL
+2025-10-16 18:29:05,577 - test_executor - INFO - 重新打开基础URL: https://vntg-test.pammsystem.com
+2025-10-16 18:29:28,629 - page_objects.base_page - INFO - 执行步骤: 点击money managers, 类型: S2, 定位: css=svg[data-icon="hand-holding-dollar"], 数据: vntg_admin
+2025-10-16 18:29:28,629 - page_objects.base_page - INFO - 步骤执行前等待 2 秒
+2025-10-16 18:29:47,185 - page_objects.base_page - ERROR - 步骤执行失败: 点击money managers, 错误: Message: 
+Stacktrace:
+	GetHandleVerifier [0x0x7ff71f54e9e5+80021]
+	GetHandleVerifier [0x0x7ff71f54ea40+80112]
+	(No symbol) [0x0x7ff71f2d060f]
+	(No symbol) [0x0x7ff71f328854]
+	(No symbol) [0x0x7ff71f328b1c]
+	(No symbol) [0x0x7ff71f37c927]
+	(No symbol) [0x0x7ff71f35126f]
+	(No symbol) [0x0x7ff71f37968a]
+	(No symbol) [0x0x7ff71f351003]
+	(No symbol) [0x0x7ff71f3195d1]
+	(No symbol) [0x0x7ff71f31a3f3]
+	GetHandleVerifier [0x0x7ff71f80dd8d+2960445]
+	GetHandleVerifier [0x0x7ff71f80804a+2936570]
+	GetHandleVerifier [0x0x7ff71f828a87+3070263]
+	GetHandleVerifier [0x0x7ff71f5684ce+185214]
+	GetHandleVerifier [0x0x7ff71f56ff1f+216527]
+	GetHandleVerifier [0x0x7ff71f557c24+117460]
+	GetHandleVerifier [0x0x7ff71f557ddf+117903]
+	GetHandleVerifier [0x0x7ff71f53dcb8+11112]
+	BaseThreadInitThunk [0x0x7ffe4b45e8d7+23]
+	RtlUserThreadStart [0x0x7ffe4c1cc53c+44]
+
+2025-10-16 18:29:47,332 - page_objects.base_page - INFO - 截图保存: screenshots\error_点击money_managers.png
+2025-10-16 18:29:47,332 - test_executor - ERROR - 测试用例执行失败: test002, 错误: Message: 
+Stacktrace:
+	GetHandleVerifier [0x0x7ff71f54e9e5+80021]
+	GetHandleVerifier [0x0x7ff71f54ea40+80112]
+	(No symbol) [0x0x7ff71f2d060f]
+	(No symbol) [0x0x7ff71f328854]
+	(No symbol) [0x0x7ff71f328b1c]
+	(No symbol) [0x0x7ff71f37c927]
+	(No symbol) [0x0x7ff71f35126f]
+	(No symbol) [0x0x7ff71f37968a]
+	(No symbol) [0x0x7ff71f351003]
+	(No symbol) [0x0x7ff71f3195d1]
+	(No symbol) [0x0x7ff71f31a3f3]
+	GetHandleVerifier [0x0x7ff71f80dd8d+2960445]
+	GetHandleVerifier [0x0x7ff71f80804a+2936570]
+	GetHandleVerifier [0x0x7ff71f828a87+3070263]
+	GetHandleVerifier [0x0x7ff71f5684ce+185214]
+	GetHandleVerifier [0x0x7ff71f56ff1f+216527]
+	GetHandleVerifier [0x0x7ff71f557c24+117460]
+	GetHandleVerifier [0x0x7ff71f557ddf+117903]
+	GetHandleVerifier [0x0x7ff71f53dcb8+11112]
+	BaseThreadInitThunk [0x0x7ffe4b45e8d7+23]
+	RtlUserThreadStart [0x0x7ffe4c1cc53c+44]
+
+2025-10-16 18:29:47,473 - test_executor - INFO - 错误截图已保存: logs\screenshot_error_test002_1760610587.png
+2025-10-16 18:29:50,829 - utils.webdriver_manager - INFO - 浏览器驱动已退出
+2025-10-16 18:29:50,830 - test_executor - INFO - 浏览器驱动已退出
+2025-10-16 18:29:50,856 - root - INFO - 测试会话结束，退出状态: 1

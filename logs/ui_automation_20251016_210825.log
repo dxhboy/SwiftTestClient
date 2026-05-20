@@ -1,0 +1,183 @@
+2025-10-16 21:08:25,546 - root - INFO - 日志系统初始化完成，日志文件: logs\ui_automation_20251016_210825.log
+2025-10-16 21:08:27,476 - root - INFO - 测试会话开始
+2025-10-16 21:08:27,479 - utils.webdriver_manager - INFO - WebDriver 文件将下载到: D:\python\SwiftTestClient\webdrivers
+2025-10-16 21:08:27,480 - utils.webdriver_manager - INFO - 日志文件将保存到: D:\python\SwiftTestClient\logs
+2025-10-16 21:08:27,483 - test_executor - INFO - 读取配置文件: D:\python\SwiftTestClient\ui_automation\utils\config.ini
+2025-10-16 21:08:27,489 - test_executor - INFO - 原始配置内容: {'browser': 'chrome', 'headless': False, 'use_webdriver_manager': False, 'implicit_wait': 8, 'window_size': '1920,1080', 'webdriver_dir': 'webdrivers'}
+2025-10-16 21:08:27,490 - test_executor - INFO - 最终浏览器配置: {'browser': 'chrome', 'headless': False, 'use_webdriver_manager': False, 'implicit_wait': 8, 'window_size': '1920,1080', 'webdriver_dir': 'webdrivers'}
+2025-10-16 21:08:27,496 - test_executor - INFO - 测试报告文件已初始化: reports\test_report_20251016_210827.txt
+2025-10-16 21:08:27,496 - test_executor - INFO - 读取配置文件: D:\python\SwiftTestClient\ui_automation\utils\config.ini
+2025-10-16 21:08:27,499 - test_executor - INFO - 原始配置内容: {'browser': 'chrome', 'headless': False, 'use_webdriver_manager': False, 'implicit_wait': 8, 'window_size': '1920,1080', 'webdriver_dir': 'webdrivers'}
+2025-10-16 21:08:27,499 - test_executor - INFO - 最终浏览器配置: {'browser': 'chrome', 'headless': False, 'use_webdriver_manager': False, 'implicit_wait': 8, 'window_size': '1920,1080', 'webdriver_dir': 'webdrivers'}
+2025-10-16 21:08:27,499 - utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-16 21:08:27,499 - utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-16 21:08:30,596 - utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-16 21:08:30,598 - test_executor - INFO - 打开基础URL: https://vntg-test.pammsystem.com
+2025-10-16 21:08:56,971 - test_executor - INFO - 开始执行测试用例: test001，重试配置: 0，重新打开URL: False
+2025-10-16 21:08:56,978 - test_executor - INFO - 开始执行测试用例尝试 1: test001 - 登录测试
+2025-10-16 21:08:56,979 - page_objects.base_page - INFO - 执行步骤: 输入用户名, 类型: S1, 定位: id="username", 数据: vntg_admin
+2025-10-16 21:08:56,979 - page_objects.base_page - INFO - 步骤执行前等待 2 秒
+2025-10-16 21:08:59,130 - page_objects.base_page - INFO - 步骤执行成功: 输入用户名
+2025-10-16 21:08:59,130 - page_objects.base_page - INFO - 执行步骤: 输入密码, 类型: S1, 定位: id="password", 数据: 4jX2Ex!AtfGJ
+2025-10-16 21:08:59,131 - page_objects.base_page - INFO - 步骤执行前等待 2 秒
+2025-10-16 21:09:01,208 - page_objects.base_page - INFO - 步骤执行成功: 输入密码
+2025-10-16 21:09:01,208 - page_objects.base_page - INFO - 执行步骤: 点击登录, 类型: S2, 定位: XPATH="//button[text()='Log in']", 数据: 
+2025-10-16 21:09:01,208 - page_objects.base_page - INFO - 步骤执行前等待 2 秒
+2025-10-16 21:09:03,279 - page_objects.base_page - INFO - 步骤执行成功: 点击登录
+2025-10-16 21:09:03,280 - page_objects.base_page - INFO - 执行步骤: 等待页面加载, 类型: S5, 定位: , 数据: 2
+2025-10-16 21:09:03,280 - page_objects.base_page - INFO - 步骤执行前等待 2 秒
+2025-10-16 21:09:05,282 - page_objects.base_page - INFO - 执行显式等待 2 秒
+2025-10-16 21:09:07,282 - page_objects.base_page - INFO - 步骤执行成功: 等待页面加载
+2025-10-16 21:09:07,283 - test_executor - INFO - 测试用例执行完成: test001
+2025-10-16 21:09:07,283 - test_executor - INFO - 测试用例 test001 在第 1 次尝试中执行成功
+2025-10-16 21:09:07,287 - test_executor - INFO - 用例 test001 结果已添加到报告文件
+2025-10-16 21:09:07,301 - test_executor - INFO - 开始执行测试用例: test002，重试配置: 2，重新打开URL: True
+2025-10-16 21:09:07,302 - test_executor - INFO - 用例 test002 配置为重新打开基础URL
+2025-10-16 21:09:07,302 - test_executor - INFO - 重新打开基础URL: https://vntg-test.pammsystem.com
+2025-10-16 21:09:30,363 - test_executor - INFO - 开始执行测试用例尝试 1: test002 - 搜索测试
+2025-10-16 21:09:30,364 - page_objects.base_page - INFO - 执行步骤: 点击money managers, 类型: S2, 定位: css=svg[data-icon="hand-holding-dollar"], 数据: 
+2025-10-16 21:09:30,364 - page_objects.base_page - INFO - 步骤执行前等待 2 秒
+2025-10-16 21:09:32,475 - page_objects.base_page - INFO - 步骤执行成功: 点击money managers
+2025-10-16 21:09:32,476 - page_objects.base_page - INFO - 执行步骤: 输入搜索, 类型: S1, 定位: XPATH="//input[@class='search-input form-control form-control-sm']", 数据: 743013
+2025-10-16 21:09:32,476 - page_objects.base_page - INFO - 步骤执行前等待 2 秒
+2025-10-16 21:09:34,582 - page_objects.base_page - INFO - 步骤执行成功: 输入搜索
+2025-10-16 21:09:34,582 - page_objects.base_page - INFO - 执行步骤: 等待页面加载, 类型: S5, 定位: , 数据: 2
+2025-10-16 21:09:34,582 - page_objects.base_page - INFO - 步骤执行前等待 2 秒
+2025-10-16 21:09:36,583 - page_objects.base_page - INFO - 执行显式等待 2 秒
+2025-10-16 21:09:38,583 - page_objects.base_page - INFO - 步骤执行成功: 等待页面加载
+2025-10-16 21:09:38,584 - test_executor - INFO - 测试用例执行完成: test002
+2025-10-16 21:09:38,584 - test_executor - INFO - 测试用例 test002 在第 1 次尝试中执行成功
+2025-10-16 21:09:38,587 - test_executor - INFO - 用例 test002 结果已添加到报告文件
+2025-10-16 21:09:38,597 - test_executor - INFO - 开始执行测试用例: test003，重试配置: 1，重新打开URL: False
+2025-10-16 21:09:38,600 - test_executor - INFO - 开始执行测试用例尝试 1: test003 - 导航测试
+2025-10-16 21:09:38,600 - page_objects.base_page - INFO - 执行步骤: 点击仪表板, 类型: S2, 定位: css=svg[data-icon="chart-line"], 数据: 
+2025-10-16 21:09:38,600 - page_objects.base_page - INFO - 步骤执行前等待 2 秒
+2025-10-16 21:09:57,190 - page_objects.base_page - ERROR - 步骤执行失败: 点击仪表板, 错误: Message: 
+Stacktrace:
+	GetHandleVerifier [0x0x7ff71f54e9e5+80021]
+	GetHandleVerifier [0x0x7ff71f54ea40+80112]
+	(No symbol) [0x0x7ff71f2d060f]
+	(No symbol) [0x0x7ff71f328854]
+	(No symbol) [0x0x7ff71f328b1c]
+	(No symbol) [0x0x7ff71f37c927]
+	(No symbol) [0x0x7ff71f35126f]
+	(No symbol) [0x0x7ff71f37968a]
+	(No symbol) [0x0x7ff71f351003]
+	(No symbol) [0x0x7ff71f3195d1]
+	(No symbol) [0x0x7ff71f31a3f3]
+	GetHandleVerifier [0x0x7ff71f80dd8d+2960445]
+	GetHandleVerifier [0x0x7ff71f80804a+2936570]
+	GetHandleVerifier [0x0x7ff71f828a87+3070263]
+	GetHandleVerifier [0x0x7ff71f5684ce+185214]
+	GetHandleVerifier [0x0x7ff71f56ff1f+216527]
+	GetHandleVerifier [0x0x7ff71f557c24+117460]
+	GetHandleVerifier [0x0x7ff71f557ddf+117903]
+	GetHandleVerifier [0x0x7ff71f53dcb8+11112]
+	BaseThreadInitThunk [0x0x7ffe4b45e8d7+23]
+	RtlUserThreadStart [0x0x7ffe4c1cc53c+44]
+
+2025-10-16 21:09:57,351 - page_objects.base_page - INFO - 截图保存: screenshots\error_点击仪表板.png
+2025-10-16 21:09:57,351 - test_executor - ERROR - 测试用例执行失败 (尝试 1): test003, 错误: Message: 
+Stacktrace:
+	GetHandleVerifier [0x0x7ff71f54e9e5+80021]
+	GetHandleVerifier [0x0x7ff71f54ea40+80112]
+	(No symbol) [0x0x7ff71f2d060f]
+	(No symbol) [0x0x7ff71f328854]
+	(No symbol) [0x0x7ff71f328b1c]
+	(No symbol) [0x0x7ff71f37c927]
+	(No symbol) [0x0x7ff71f35126f]
+	(No symbol) [0x0x7ff71f37968a]
+	(No symbol) [0x0x7ff71f351003]
+	(No symbol) [0x0x7ff71f3195d1]
+	(No symbol) [0x0x7ff71f31a3f3]
+	GetHandleVerifier [0x0x7ff71f80dd8d+2960445]
+	GetHandleVerifier [0x0x7ff71f80804a+2936570]
+	GetHandleVerifier [0x0x7ff71f828a87+3070263]
+	GetHandleVerifier [0x0x7ff71f5684ce+185214]
+	GetHandleVerifier [0x0x7ff71f56ff1f+216527]
+	GetHandleVerifier [0x0x7ff71f557c24+117460]
+	GetHandleVerifier [0x0x7ff71f557ddf+117903]
+	GetHandleVerifier [0x0x7ff71f53dcb8+11112]
+	BaseThreadInitThunk [0x0x7ffe4b45e8d7+23]
+	RtlUserThreadStart [0x0x7ffe4c1cc53c+44]
+
+2025-10-16 21:09:57,510 - test_executor - INFO - 错误截图已保存: logs\screenshot_error_test003_attempt1_1760620197.png
+2025-10-16 21:09:57,511 - test_executor - WARNING - 测试用例 test003 第 1 次尝试失败
+2025-10-16 21:09:57,651 - test_executor - INFO - 用例 test003 结果已添加到报告文件
+2025-10-16 21:09:57,656 - test_executor - INFO - 等待 3 秒后重试...
+2025-10-16 21:10:00,659 - test_executor - INFO - 第 2 次尝试，重启浏览器...
+2025-10-16 21:10:00,659 - test_executor - INFO - 开始重启浏览器...
+2025-10-16 21:10:04,177 - utils.webdriver_manager - INFO - 浏览器驱动已退出
+2025-10-16 21:10:04,178 - test_executor - INFO - 浏览器驱动已退出
+2025-10-16 21:10:06,179 - test_executor - INFO - 读取配置文件: D:\python\SwiftTestClient\ui_automation\utils\config.ini
+2025-10-16 21:10:06,182 - test_executor - INFO - 原始配置内容: {'browser': 'chrome', 'headless': False, 'use_webdriver_manager': False, 'implicit_wait': 8, 'window_size': '1920,1080', 'webdriver_dir': 'webdrivers'}
+2025-10-16 21:10:06,182 - test_executor - INFO - 最终浏览器配置: {'browser': 'chrome', 'headless': False, 'use_webdriver_manager': False, 'implicit_wait': 8, 'window_size': '1920,1080', 'webdriver_dir': 'webdrivers'}
+2025-10-16 21:10:06,188 - test_executor - INFO - 测试报告文件已初始化: reports\test_report_20251016_210827.txt
+2025-10-16 21:10:06,189 - test_executor - INFO - 读取配置文件: D:\python\SwiftTestClient\ui_automation\utils\config.ini
+2025-10-16 21:10:06,191 - test_executor - INFO - 原始配置内容: {'browser': 'chrome', 'headless': False, 'use_webdriver_manager': False, 'implicit_wait': 8, 'window_size': '1920,1080', 'webdriver_dir': 'webdrivers'}
+2025-10-16 21:10:06,191 - test_executor - INFO - 最终浏览器配置: {'browser': 'chrome', 'headless': False, 'use_webdriver_manager': False, 'implicit_wait': 8, 'window_size': '1920,1080', 'webdriver_dir': 'webdrivers'}
+2025-10-16 21:10:06,191 - utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-16 21:10:06,191 - utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-16 21:10:08,452 - utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-16 21:10:08,456 - test_executor - INFO - 打开基础URL: https://vntg-test.pammsystem.com
+2025-10-16 21:10:33,208 - test_executor - INFO - 浏览器重启成功，总重启次数: 1
+2025-10-16 21:10:33,216 - test_executor - INFO - 开始执行测试用例尝试 2: test003 - 导航测试
+2025-10-16 21:10:33,217 - page_objects.base_page - INFO - 执行步骤: 点击仪表板, 类型: S2, 定位: css=svg[data-icon="chart-line"], 数据: 
+2025-10-16 21:10:33,217 - page_objects.base_page - INFO - 步骤执行前等待 2 秒
+2025-10-16 21:10:51,800 - page_objects.base_page - ERROR - 步骤执行失败: 点击仪表板, 错误: Message: 
+Stacktrace:
+	GetHandleVerifier [0x0x7ff71f54e9e5+80021]
+	GetHandleVerifier [0x0x7ff71f54ea40+80112]
+	(No symbol) [0x0x7ff71f2d060f]
+	(No symbol) [0x0x7ff71f328854]
+	(No symbol) [0x0x7ff71f328b1c]
+	(No symbol) [0x0x7ff71f37c927]
+	(No symbol) [0x0x7ff71f35126f]
+	(No symbol) [0x0x7ff71f37968a]
+	(No symbol) [0x0x7ff71f351003]
+	(No symbol) [0x0x7ff71f3195d1]
+	(No symbol) [0x0x7ff71f31a3f3]
+	GetHandleVerifier [0x0x7ff71f80dd8d+2960445]
+	GetHandleVerifier [0x0x7ff71f80804a+2936570]
+	GetHandleVerifier [0x0x7ff71f828a87+3070263]
+	GetHandleVerifier [0x0x7ff71f5684ce+185214]
+	GetHandleVerifier [0x0x7ff71f56ff1f+216527]
+	GetHandleVerifier [0x0x7ff71f557c24+117460]
+	GetHandleVerifier [0x0x7ff71f557ddf+117903]
+	GetHandleVerifier [0x0x7ff71f53dcb8+11112]
+	BaseThreadInitThunk [0x0x7ffe4b45e8d7+23]
+	RtlUserThreadStart [0x0x7ffe4c1cc53c+44]
+
+2025-10-16 21:10:51,935 - page_objects.base_page - INFO - 截图保存: screenshots\error_点击仪表板.png
+2025-10-16 21:10:51,936 - test_executor - ERROR - 测试用例执行失败 (尝试 2): test003, 错误: Message: 
+Stacktrace:
+	GetHandleVerifier [0x0x7ff71f54e9e5+80021]
+	GetHandleVerifier [0x0x7ff71f54ea40+80112]
+	(No symbol) [0x0x7ff71f2d060f]
+	(No symbol) [0x0x7ff71f328854]
+	(No symbol) [0x0x7ff71f328b1c]
+	(No symbol) [0x0x7ff71f37c927]
+	(No symbol) [0x0x7ff71f35126f]
+	(No symbol) [0x0x7ff71f37968a]
+	(No symbol) [0x0x7ff71f351003]
+	(No symbol) [0x0x7ff71f3195d1]
+	(No symbol) [0x0x7ff71f31a3f3]
+	GetHandleVerifier [0x0x7ff71f80dd8d+2960445]
+	GetHandleVerifier [0x0x7ff71f80804a+2936570]
+	GetHandleVerifier [0x0x7ff71f828a87+3070263]
+	GetHandleVerifier [0x0x7ff71f5684ce+185214]
+	GetHandleVerifier [0x0x7ff71f56ff1f+216527]
+	GetHandleVerifier [0x0x7ff71f557c24+117460]
+	GetHandleVerifier [0x0x7ff71f557ddf+117903]
+	GetHandleVerifier [0x0x7ff71f53dcb8+11112]
+	BaseThreadInitThunk [0x0x7ffe4b45e8d7+23]
+	RtlUserThreadStart [0x0x7ffe4c1cc53c+44]
+
+2025-10-16 21:10:52,097 - test_executor - INFO - 错误截图已保存: logs\screenshot_error_test003_attempt2_1760620251.png
+2025-10-16 21:10:52,097 - test_executor - WARNING - 测试用例 test003 第 2 次尝试失败
+2025-10-16 21:10:52,257 - test_executor - INFO - 用例 test003 结果已添加到报告文件
+2025-10-16 21:10:52,264 - test_executor - INFO - 测试用例 test003 已达到最大重试次数 (1)
+2025-10-16 21:10:52,693 - test_executor - INFO - 测试报告已完成: reports\test_report_20251016_210827.txt
+2025-10-16 21:10:56,019 - utils.webdriver_manager - INFO - 浏览器驱动已退出
+2025-10-16 21:10:56,019 - test_executor - INFO - 浏览器驱动已退出
+2025-10-16 21:10:56,033 - root - INFO - 测试会话结束，退出状态: 1

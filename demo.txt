@@ -1,0 +1,600 @@
+基础步骤类型示例
+S1 - 输入操作
+python
+steps = [
+    {
+        'step_type': 'S1',
+        'content': '在用户名输入框输入用户名',
+        'locate_ele': 'id=username',
+        'test_data': 'testuser',
+        'wait_time': 1
+    },
+    {
+        'step_type': 'S1',
+        'content': '在密码框输入密码',
+        'locate_ele': 'xpath=//input[@type="password"]',
+        'test_data': 'password123'
+    }
+]
+S2 - 点击操作
+python
+steps = [
+    {
+        'step_type': 'S2',
+        'content': '点击登录按钮',
+        'locate_ele': 'css=.login-btn',
+        'wait_time': 2
+    },
+    {
+        'step_type': 'S2',
+        'content': '点击提交按钮',
+        'locate_ele': 'name=submit',
+        'element_timeout': 15  # 延长等待时间
+    }
+]
+S3 - 验证操作
+python
+steps = [
+    {
+        'step_type': 'S3',
+        'content': '验证欢迎消息显示',
+        'locate_ele': 'id=welcome-message',
+        'wait_time': 1
+    }
+]
+S4 - 导航操作
+python
+steps = [
+    {
+        'step_type': 'S4',
+        'content': '导航到首页',
+        'test_data': 'https://www.example.com',
+        'wait_time': 3
+    },
+    {
+        'step_type': 'S4',
+        'content': '跳转到用户页面',
+        'test_data': 'https://www.example.com/user/profile'
+    }
+]
+S5 - 显式等待操作
+python
+steps = [
+    {
+        'step_type': 'S5',
+        'content': '等待页面加载',
+        'test_data': '3',  # 等待3秒
+        'wait_time': 0
+    },
+    {
+        'step_type': 'S5',
+        'content': '等待动画完成',
+        'test_data': '1.5'  # 等待1.5秒
+    }
+]
+S6 - 等待元素出现
+python
+steps = [
+    {
+        'step_type': 'S6',
+        'content': '等待加载完成',
+        'locate_ele': 'id=loading-indicator',
+        'element_timeout': 30  # 最长等待30秒
+    },
+    {
+        'step_type': 'S6',
+        'content': '等待数据表格加载',
+        'locate_ele': 'css=.data-table tbody tr'
+    }
+]
+新增高级步骤类型示例
+S7 - 拖放操作
+python
+steps = [
+    {
+        'step_type': 'S7',
+        'content': '将文件拖放到上传区域',
+        'locate_ele': 'id=file-item-1',
+        'additional_data': {
+            'target_element': 'id=drop-zone'
+        }
+    },
+    {
+        'step_type': 'S7',
+        'content': '调整滑块位置',
+        'locate_ele': 'css=.slider-handle',
+        'additional_data': {
+            'target_element': 'css=.slider-track',
+            'offset_x': 100,
+            'offset_y': 0
+        }
+    }
+]
+S8 - 悬停操作
+python
+steps = [
+    {
+        'step_type': 'S8',
+        'content': '悬停在用户菜单上',
+        'locate_ele': 'css=.user-avatar',
+        'wait_time': 1,
+        'post_wait_time': 2  # 悬停后等待下拉菜单展开
+    },
+    {
+        'step_type': 'S8',
+        'content': '悬停查看工具提示',
+        'locate_ele': 'xpath=//button[@title="更多信息"]'
+    }
+]
+S9 - 长按操作
+python
+steps = [
+    {
+        'step_type': 'S9',
+        'content': '长按删除按钮',
+        'locate_ele': 'css=.delete-btn',
+        'additional_data': {
+            'duration': 3000  # 长按3秒
+        }
+    },
+    {
+        'step_type': 'S9',
+        'content': '长按图片进行选择',
+        'locate_ele': 'id=image-1',
+        'additional_data': {
+            'duration': 2000  # 长按2秒
+        }
+    }
+]
+S10 - 滑动操作
+python
+steps = [
+    {
+        'step_type': 'S10',
+        'content': '从右向左滑动',
+        'test_data': '300,500,100,500',  # start_x, start_y, end_x, end_y
+        'wait_time': 1
+    },
+    {
+        'step_type': 'S10',
+        'content': '向上滑动刷新',
+        'test_data': '200,600,200,300',
+        'additional_data': {
+            'duration': 800  # 滑动持续时间(毫秒)
+        }
+    }
+]
+S11 - 缩放操作
+python
+steps = [
+    {
+        'step_type': 'S11',
+        'content': '放大图片',
+        'locate_ele': 'id=viewer-image',
+        'test_data': '1.5',  # 缩放比例
+        'wait_time': 1
+    },
+    {
+        'step_type': 'S11',
+        'content': '缩小地图',
+        'locate_ele': 'css=.map-container',
+        'test_data': '0.8'  # 缩小到80%
+    }
+]
+S12 - 键盘操作
+python
+steps = [
+    {
+        'step_type': 'S12',
+        'content': '在搜索框输入关键词并回车',
+        'locate_ele': 'id=search-input',
+        'test_data': 'selenium自动化测试',
+        'additional_data': {
+            'key_after': 'enter'  # 输入后按回车
+        }
+    },
+    {
+        'step_type': 'S12',
+        'content': '使用Tab键切换焦点',
+        'locate_ele': 'id=first-field',
+        'test_data': '',
+        'additional_data': {
+            'key_after': 'tab'
+        }
+    }
+]
+S13 - 刷新页面
+python
+steps = [
+    {
+        'step_type': 'S13',
+        'content': '刷新当前页面',
+        'wait_time': 2,
+        'post_wait_time': 3  # 刷新后等待页面加载
+    }
+]
+S14 - 窗口/标签页管理
+python
+steps = [
+    {
+        'step_type': 'S14',
+        'content': '切换到第二个窗口',
+        'test_data': '1',  # 窗口索引(0-based)
+        'wait_time': 1
+    },
+    {
+        'step_type': 'S14',
+        'content': '打开新标签页',
+        'test_data': 'https://www.example.com/new-page',
+        'additional_data': {
+            'action': 'new_tab'
+        }
+    },
+    {
+        'step_type': 'S14',
+        'content': '关闭当前窗口返回主窗口',
+        'additional_data': {
+            'action': 'close_current'
+        }
+    }
+]
+S15 - 处理弹窗/对话框
+python
+steps = [
+    {
+        'step_type': 'S15',
+        'content': '接受确认弹窗',
+        'test_data': 'accept',
+        'wait_time': 1
+    },
+    {
+        'step_type': 'S15',
+        'content': '在提示框中输入文本并确认',
+        'test_data': 'accept',
+        'additional_data': {
+            'alert_text': '这是输入的内容'
+        }
+    },
+    {
+        'step_type': 'S15',
+        'content': '关闭模态对话框',
+        'locate_ele': 'css=.modal-close-btn',
+        'additional_data': {
+            'action': 'close_modal'
+        }
+    }
+]
+S16 - 处理iframe
+python
+steps = [
+    {
+        'step_type': 'S16',
+        'content': '切换到富文本编辑器iframe',
+        'test_data': 'id=editor-iframe',
+        'wait_time': 1
+    },
+    {
+        'step_type': 'S16',
+        'content': '返回主文档',
+        'test_data': 'default'
+    },
+    {
+        'step_type': 'S16',
+        'content': '切换到父级frame',
+        'test_data': 'parent'
+    }
+]
+S17 - 元素状态验证
+python
+steps = [
+    {
+        'step_type': 'S17',
+        'content': '验证提交按钮可点击',
+        'locate_ele': 'id=submit-btn',
+        'test_data': 'clickable',
+        'element_timeout': 10
+    },
+    {
+        'step_type': 'S17',
+        'content': '验证加载提示已消失',
+        'locate_ele': 'css=.loading-spinner',
+        'test_data': 'invisible'
+    },
+    {
+        'step_type': 'S17',
+        'content': '验证复选框已选中',
+        'locate_ele': 'name=agree-terms',
+        'test_data': 'selected'
+    }
+]
+S18 - 属性验证
+python
+steps = [
+    {
+        'step_type': 'S18',
+        'content': '验证链接的href属性',
+        'locate_ele': 'css=.download-link',
+        'test_data': 'https://example.com/file.pdf',
+        'additional_data': {
+            'attribute_name': 'href'
+        }
+    },
+    {
+        'step_type': 'S18',
+        'content': '验证输入框的placeholder',
+        'locate_ele': 'id=search-box',
+        'test_data': '请输入关键词...',
+        'additional_data': {
+            'attribute_name': 'placeholder'
+        }
+    }
+]
+S19 - CSS验证
+python
+steps = [
+    {
+        'step_type': 'S19',
+        'content': '验证错误消息颜色为红色',
+        'locate_ele': 'css=.error-message',
+        'test_data': 'rgba(255, 0, 0, 1)',
+        'additional_data': {
+            'css_property': 'color'
+        }
+    },
+    {
+        'step_type': 'S19',
+        'content': '验证元素显示状态',
+        'locate_ele': 'id=hidden-section',
+        'test_data': 'none',
+        'additional_data': {
+            'css_property': 'display'
+        }
+    }
+]
+S20 - 数量验证
+python
+steps = [
+    {
+        'step_type': 'S20',
+        'content': '验证搜索结果数量',
+        'locate_ele': 'css=.search-result-item',
+        'test_data': '10',  # 期望10个结果
+        'element_timeout': 5
+    },
+    {
+        'step_type': 'S20',
+        'content': '验证表格行数',
+        'locate_ele': 'xpath=//table/tbody/tr',
+        'test_data': '25'
+    }
+]
+S21 - 文本匹配验证
+python
+steps = [
+    {
+        'step_type': 'S21',
+        'content': '验证页面标题',
+        'locate_ele': 'css=h1.page-title',
+        'test_data': '用户管理',
+        'additional_data': {
+            'exact_match': True  # 精确匹配
+        }
+    },
+    {
+        'step_type': 'S21',
+        'content': '验证成功消息包含特定文本',
+        'locate_ele': 'id=success-message',
+        'test_data': '操作成功',
+        'additional_data': {
+            'exact_match': False  # 包含匹配
+        }
+    }
+]
+S22 - 截图与视觉回归
+
+steps = [
+    {
+        'step_type': 'S22',
+        'content': '截取整个页面',
+        'test_data': 'homepage_20240520.png',
+        'wait_time': 2
+    },
+    {
+        'step_type': 'S22',
+        'content': '截取特定元素',
+        'locate_ele': 'id=chart-container',
+        'test_data': 'sales_chart.png',
+        'additional_data': {
+            'element_selector': 'id=chart-container'
+        }
+    },
+    {
+        'step_type': 'S22',
+        'content': '进行视觉回归测试',
+        'test_data': 'current_homepage.png',
+        'additional_data': {
+            'baseline_image': 'baseline_homepage.png',
+            'threshold': 0.01
+        }
+    }
+]
+
+表格数据校验步骤使用示例
+python
+# S23 - 表格数据验证
+table_verification_steps = [
+    {
+        'step_type': 'S23',
+        'content': '验证用户表格数据',
+        'locate_ele': 'id=user-table',
+        'additional_data': {
+            'expected_data': [
+                ['张三', 'zhangsan@example.com', '管理员'],
+                ['李四', 'lisi@example.com', '用户'],
+                ['王五', 'wangwu@example.com', '编辑']
+            ],
+            'check_columns': [0, 1, 2],  # 检查所有列
+            'ignore_order': False  # 严格顺序匹配
+        }
+    },
+    {
+        'step_type': 'S23',
+        'content': '验证产品表格部分列数据',
+        'locate_ele': 'css=.product-table',
+        'additional_data': {
+            'expected_data': [
+                ['产品A', '299.00'],
+                ['产品B', '199.00'],
+                ['产品C', '399.00']
+            ],
+            'check_columns': ['产品名称', '价格'],  # 按列名检查
+            'contains_match': False,
+            'ignore_order': True  # 忽略行顺序
+        }
+    }
+]
+
+# S24 - 表格行数验证
+table_row_count_steps = [
+    {
+        'step_type': 'S24',
+        'content': '验证搜索结果为10行',
+        'locate_ele': 'id=result-table',
+        'test_data': '10',
+        'additional_data': {
+            'row_selector': 'tbody tr'  # 默认值，可省略
+        }
+    },
+    {
+        'step_type': 'S24',
+        'content': '验证空表格',
+        'locate_ele': 'css=.empty-table',
+        'test_data': '0'
+    }
+]
+
+# S25 - 表格表头验证
+table_header_steps = [
+    {
+        'step_type': 'S25',
+        'content': '验证用户表表头',
+        'locate_ele': 'id=user-table',
+        'additional_data': {
+            'expected_headers': ['ID', '用户名', '邮箱', '角色', '操作'],
+            'header_selector': 'thead th'
+        }
+    }
+]
+
+# S26 - 单元格值验证
+table_cell_steps = [
+    {
+        'step_type': 'S26',
+        'content': '验证第一行第一列的用户名',
+        'locate_ele': 'id=user-table',
+        'test_data': '张三',
+        'additional_data': {
+            'row_index': 0,
+            'col_index': 0,
+            'contains_match': False
+        }
+    },
+    {
+        'step_type': 'S26',
+        'content': '验证特定单元格包含文本',
+        'locate_ele': 'css=.data-table',
+        'test_data': '成功',
+        'additional_data': {
+            'row_index': 2,
+            'col_index': 4,
+            'contains_match': True  # 包含匹配
+        }
+    }
+]
+
+# S27 - 表格包含行验证
+table_contains_steps = [
+    {
+        'step_type': 'S27',
+        'content': '验证表格包含特定用户',
+        'locate_ele': 'id=user-table',
+        'additional_data': {
+            'expected_row_data': ['李四', 'lisi@example.com', '用户'],
+            'check_columns': [0, 1, 2]  # 只检查前三列
+        }
+    }
+]
+
+# S28 - 表格排序验证
+table_sort_steps = [
+    {
+        'step_type': 'S28',
+        'content': '验证按价格降序排序',
+        'locate_ele': 'id=product-table',
+        'additional_data': {
+            'sort_column': '价格',  # 按列名
+            'ascending': False,  # 降序
+            'data_type': 'number'  # 数字类型
+        }
+    },
+    {
+        'step_type': 'S28',
+        'content': '验证按名称升序排序',
+        'locate_ele': 'css=.data-table',
+        'additional_data': {
+            'sort_column': 0,  # 按列索引
+            'ascending': True,  # 升序
+            'data_type': 'text'  # 文本类型
+        }
+    }
+]
+
+# 完整的表格测试用例
+complete_table_test_steps = [
+    {
+        'step_type': 'S25',
+        'content': '验证表头正确',
+        'locate_ele': 'id=data-table',
+        'additional_data': {
+            'expected_headers': ['姓名', '年龄', '城市', '状态']
+        }
+    },
+    {
+        'step_type': 'S24',
+        'content': '验证有5行数据',
+        'locate_ele': 'id=data-table',
+        'test_data': '5'
+    },
+    {
+        'step_type': 'S23',
+        'content': '验证所有数据正确',
+        'locate_ele': 'id=data-table',
+        'additional_data': {
+            'expected_data': [
+                ['张三', '25', '北京', '活跃'],
+                ['李四', '30', '上海', '活跃'],
+                ['王五', '28', '广州', '非活跃'],
+                ['赵六', '35', '深圳', '活跃'],
+                ['钱七', '22', '杭州', '非活跃']
+            ]
+        }
+    },
+    {
+        'step_type': 'S26',
+        'content': '验证特定用户年龄',
+        'locate_ele': 'id=data-table',
+        'test_data': '30',
+        'additional_data': {
+            'row_index': 1,
+            'col_index': 1
+        }
+    },
+    {
+        'step_type': 'S27',
+        'content': '验证包含王五的数据',
+        'locate_ele': 'id=data-table',
+        'additional_data': {
+            'expected_row_data': ['王五', '28', '广州', '非活跃']
+        }
+    }
+]

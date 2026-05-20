@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8"/>
+    <title id="head-title">report.html</title>
+      <style type="text/css">body {
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  /* do not increase min-width as some may use split screens */
+  min-width: 800px;
+  color: #999;
+}
+
+h1 {
+  font-size: 24px;
+  color: black;
+}
+
+h2 {
+  font-size: 16px;
+  color: black;
+}
+
+p {
+  color: black;
+}
+
+a {
+  color: #999;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+/******************************
+ * SUMMARY INFORMATION
+ ******************************/
+#environment td {
+  padding: 5px;
+  border: 1px solid #e6e6e6;
+  vertical-align: top;
+}
+#environment tr:nth-child(odd) {
+  background-color: #f6f6f6;
+}
+#environment ul {
+  margin: 0;
+  padding: 0 20px;
+}
+
+/******************************
+ * TEST RESULT COLORS
+ ******************************/
+span.passed,
+.passed .col-result {
+  color: green;
+}
+
+span.skipped,
+span.xfailed,
+span.rerun,
+.skipped .col-result,
+.xfailed .col-result,
+.rerun .col-result {
+  color: orange;
+}
+
+span.error,
+span.failed,
+span.xpassed,
+.error .col-result,
+.failed .col-result,
+.xpassed .col-result {
+  color: red;
+}
+
+.col-links__extra {
+  margin-right: 3px;
+}
+
+/******************************
+ * RESULTS TABLE
+ *
+ * 1. Table Layout
+ * 2. Extra
+ * 3. Sorting items
+ *
+ ******************************/
+/*------------------
+ * 1. Table Layout
+ *------------------*/
+#results-table {
+  border: 1px solid #e6e6e6;
+  color: #999;
+  font-size: 12px;
+  width: 100%;
+}
+#results-table th,
+#results-table td {
+  padding: 5px;
+  border: 1px solid #e6e6e6;
+  text-align: left;
+}
+#results-table th {
+  font-weight: bold;
+}
+
+/*------------------
+ * 2. Extra
+ *------------------*/
+.logwrapper {
+  max-height: 230px;
+  overflow-y: scroll;
+  background-color: #e6e6e6;
+}
+.logwrapper.expanded {
+  max-height: none;
+}
+.logwrapper.expanded .logexpander:after {
+  content: "collapse [-]";
+}
+.logwrapper .logexpander {
+  z-index: 1;
+  position: sticky;
+  top: 10px;
+  width: max-content;
+  border: 1px solid;
+  border-radius: 3px;
+  padding: 5px 7px;
+  margin: 10px 0 10px calc(100% - 80px);
+  cursor: pointer;
+  background-color: #e6e6e6;
+}
+.logwrapper .logexpander:after {
+  content: "expand [+]";
+}
+.logwrapper .logexpander:hover {
+  color: #000;
+  border-color: #000;
+}
+.logwrapper .log {
+  min-height: 40px;
+  position: relative;
+  top: -50px;
+  height: calc(100% + 50px);
+  border: 1px solid #e6e6e6;
+  color: black;
+  display: block;
+  font-family: "Courier New", Courier, monospace;
+  padding: 5px;
+  padding-right: 80px;
+  white-space: pre-wrap;
+}
+
+div.media {
+  border: 1px solid #e6e6e6;
+  float: right;
+  height: 240px;
+  margin: 0 5px;
+  overflow: hidden;
+  width: 320px;
+}
+
+.media-container {
+  display: grid;
+  grid-template-columns: 25px auto 25px;
+  align-items: center;
+  flex: 1 1;
+  overflow: hidden;
+  height: 200px;
+}
+
+.media-container--fullscreen {
+  grid-template-columns: 0px auto 0px;
+}
+
+.media-container__nav--right,
+.media-container__nav--left {
+  text-align: center;
+  cursor: pointer;
+}
+
+.media-container__viewport {
+  cursor: pointer;
+  text-align: center;
+  height: inherit;
+}
+.media-container__viewport img,
+.media-container__viewport video {
+  object-fit: cover;
+  width: 100%;
+  max-height: 100%;
+}
+
+.media__name,
+.media__counter {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  flex: 0 0 25px;
+  align-items: center;
+}
+
+.collapsible td:not(.col-links) {
+  cursor: pointer;
+}
+.collapsible td:not(.col-links):hover::after {
+  color: #bbb;
+  font-style: italic;
+  cursor: pointer;
+}
+
+.col-result {
+  width: 130px;
+}
+.col-result:hover::after {
+  content: " (hide details)";
+}
+
+.col-result.collapsed:hover::after {
+  content: " (show details)";
+}
+
+#environment-header h2:hover::after {
+  content: " (hide details)";
+  color: #bbb;
+  font-style: italic;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+#environment-header.collapsed h2:hover::after {
+  content: " (show details)";
+  color: #bbb;
+  font-style: italic;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+/*------------------
+ * 3. Sorting items
+ *------------------*/
+.sortable {
+  cursor: pointer;
+}
+.sortable.desc:after {
+  content: " ";
+  position: relative;
+  left: 5px;
+  bottom: -12.5px;
+  border: 10px solid #4caf50;
+  border-bottom: 0;
+  border-left-color: transparent;
+  border-right-color: transparent;
+}
+.sortable.asc:after {
+  content: " ";
+  position: relative;
+  left: 5px;
+  bottom: 12.5px;
+  border: 10px solid #4caf50;
+  border-top: 0;
+  border-left-color: transparent;
+  border-right-color: transparent;
+}
+
+.hidden, .summary__reload__button.hidden {
+  display: none;
+}
+
+.summary__data {
+  flex: 0 0 550px;
+}
+.summary__reload {
+  flex: 1 1;
+  display: flex;
+  justify-content: center;
+}
+.summary__reload__button {
+  flex: 0 0 300px;
+  display: flex;
+  color: white;
+  font-weight: bold;
+  background-color: #4caf50;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.summary__reload__button:hover {
+  background-color: #46a049;
+}
+.summary__spacer {
+  flex: 0 0 550px;
+}
+
+.controls {
+  display: flex;
+  justify-content: space-between;
+}
+
+.filters,
+.collapse {
+  display: flex;
+  align-items: center;
+}
+.filters button,
+.collapse button {
+  color: #999;
+  border: none;
+  background: none;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.filters button:hover,
+.collapse button:hover {
+  color: #ccc;
+}
+
+.filter__label {
+  margin-right: 10px;
+}
+
+      </style>
+    
+  </head>
+  <body>
+    <h1 id="title">report.html</h1>
+    <p>Report generated on 16-Oct-2025 at 21:22:02 by <a href="https://pypi.python.org/pypi/pytest-html">pytest-html</a>
+        v4.1.1</p>
+    <div id="environment-header">
+      <h2>Environment</h2>
+    </div>
+    <table id="environment"></table>
+    <!-- TEMPLATES -->
+      <template id="template_environment_row">
+      <tr>
+        <td></td>
+        <td></td>
+      </tr>
+    </template>
+    <template id="template_results-table__body--empty">
+      <tbody class="results-table-row">
+        <tr id="not-found-message">
+          <td colspan="4">No results found. Check the filters.</th>
+        </tr>
+    </template>
+    <template id="template_results-table__tbody">
+      <tbody class="results-table-row">
+        <tr class="collapsible">
+        </tr>
+        <tr class="extras-row">
+          <td class="extra" colspan="4">
+            <div class="extraHTML"></div>
+            <div class="media">
+              <div class="media-container">
+                  <div class="media-container__nav--left"><</div>
+                  <div class="media-container__viewport">
+                    <img src="" />
+                    <video controls>
+                      <source src="" type="video/mp4">
+                    </video>
+                  </div>
+                  <div class="media-container__nav--right">></div>
+                </div>
+                <div class="media__name"></div>
+                <div class="media__counter"></div>
+            </div>
+            <div class="logwrapper">
+              <div class="logexpander"></div>
+              <div class="log"></div>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </template>
+    <!-- END TEMPLATES -->
+    <div class="summary">
+      <div class="summary__data">
+        <h2>Summary</h2>
+        <div class="additional-summary prefix">
+        </div>
+        <p class="run-count">3 tests took 00:02:26.</p>
+        <p class="filter">(Un)check the boxes to filter the results.</p>
+        <div class="summary__reload">
+          <div class="summary__reload__button hidden" onclick="location.reload()">
+            <div>There are still tests running. <br />Reload this page to get the latest results!</div>
+          </div>
+        </div>
+        <div class="summary__spacer"></div>
+        <div class="controls">
+          <div class="filters">
+            <input checked="true" class="filter" name="filter_checkbox" type="checkbox" data-test-result="failed" />
+            <span class="failed">1 Failed,</span>
+            <input checked="true" class="filter" name="filter_checkbox" type="checkbox" data-test-result="passed" />
+            <span class="passed">2 Passed,</span>
+            <input checked="true" class="filter" name="filter_checkbox" type="checkbox" data-test-result="skipped" disabled/>
+            <span class="skipped">0 Skipped,</span>
+            <input checked="true" class="filter" name="filter_checkbox" type="checkbox" data-test-result="xfailed" disabled/>
+            <span class="xfailed">0 Expected failures,</span>
+            <input checked="true" class="filter" name="filter_checkbox" type="checkbox" data-test-result="xpassed" disabled/>
+            <span class="xpassed">0 Unexpected passes,</span>
+            <input checked="true" class="filter" name="filter_checkbox" type="checkbox" data-test-result="error" disabled/>
+            <span class="error">0 Errors,</span>
+            <input checked="true" class="filter" name="filter_checkbox" type="checkbox" data-test-result="rerun" disabled/>
+            <span class="rerun">0 Reruns</span>
+          </div>
+          <div class="collapse">
+            <button id="show_all_details">Show all details</button>&nbsp;/&nbsp;<button id="hide_all_details">Hide all details</button>
+          </div>
+        </div>
+      </div>
+      <div class="additional-summary summary">
+      </div>
+      <div class="additional-summary postfix">
+      </div>
+    </div>
+    <table id="results-table">
+      <thead id="results-table-head">
+        <tr>
+          <th class="sortable" data-column-type="result">Result</th>
+          <th class="sortable" data-column-type="testId">Test</th>
+          <th class="sortable" data-column-type="duration">Duration</th>
+          <th>Links</th>
+        </tr>
+      </thead>
+    </table>
+  </body>
+  <footer>
+    <div id="data-container" data-jsonblob="{&#34;environment&#34;: {&#34;Python&#34;: &#34;3.13.5&#34;, &#34;Platform&#34;: &#34;Windows-11-10.0.26100-SP0&#34;, &#34;Packages&#34;: {&#34;pytest&#34;: &#34;8.4.1&#34;, &#34;pluggy&#34;: &#34;1.6.0&#34;}, &#34;Plugins&#34;: {&#34;anyio&#34;: &#34;4.10.0&#34;, &#34;Faker&#34;: &#34;37.5.3&#34;, &#34;hypothesis&#34;: &#34;6.140.2&#34;, &#34;html&#34;: &#34;4.1.1&#34;, &#34;metadata&#34;: &#34;3.1.1&#34;, &#34;subtests&#34;: &#34;0.14.2&#34;, &#34;schemathesis&#34;: &#34;4.1.4&#34;, &#34;typeguard&#34;: &#34;4.3.0&#34;}}, &#34;tests&#34;: {&#34;ui_automation/test_executor.py::TestUIAutomation::test_execute_case[test_case0]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;ui_automation/test_executor.py::TestUIAutomation::test_execute_case[test_case0]&#34;, &#34;duration&#34;: &#34;00:00:38&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;ui_automation/test_executor.py::TestUIAutomation::test_execute_case[test_case0]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:38&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;------------------------------ Captured log setup ------------------------------\nINFO     root:conftest.py:129 \u6d4b\u8bd5\u4f1a\u8bdd\u5f00\u59cb\nINFO     utils.webdriver_manager:webdriver_manager.py:42 WebDriver \u6587\u4ef6\u5c06\u4e0b\u8f7d\u5230: D:\\python\\SwiftTestClient\\webdrivers\nINFO     utils.webdriver_manager:webdriver_manager.py:43 \u65e5\u5fd7\u6587\u4ef6\u5c06\u4fdd\u5b58\u5230: D:\\python\\SwiftTestClient\\logs\nINFO     test_executor:test_executor.py:150 \u8bfb\u53d6\u914d\u7f6e\u6587\u4ef6: D:\\python\\SwiftTestClient\\ui_automation\\utils\\config.ini\nINFO     test_executor:test_executor.py:152 \u539f\u59cb\u914d\u7f6e\u5185\u5bb9: {&amp;#x27;browser&amp;#x27;: &amp;#x27;chrome&amp;#x27;, &amp;#x27;headless&amp;#x27;: False, &amp;#x27;use_webdriver_manager&amp;#x27;: False, &amp;#x27;implicit_wait&amp;#x27;: 8, &amp;#x27;window_size&amp;#x27;: &amp;#x27;1920,1080&amp;#x27;, &amp;#x27;webdriver_dir&amp;#x27;: &amp;#x27;webdrivers&amp;#x27;}\nINFO     test_executor:test_executor.py:170 \u6700\u7ec8\u6d4f\u89c8\u5668\u914d\u7f6e: {&amp;#x27;browser&amp;#x27;: &amp;#x27;chrome&amp;#x27;, &amp;#x27;headless&amp;#x27;: False, &amp;#x27;use_webdriver_manager&amp;#x27;: False, &amp;#x27;implicit_wait&amp;#x27;: 8, &amp;#x27;window_size&amp;#x27;: &amp;#x27;1920,1080&amp;#x27;, &amp;#x27;webdriver_dir&amp;#x27;: &amp;#x27;webdrivers&amp;#x27;}\nINFO     test_executor:test_executor.py:194 \u6d4b\u8bd5\u62a5\u544a\u6587\u4ef6\u5df2\u521d\u59cb\u5316: reports\\test_report_20251016_211936.json\nINFO     test_executor:test_executor.py:150 \u8bfb\u53d6\u914d\u7f6e\u6587\u4ef6: D:\\python\\SwiftTestClient\\ui_automation\\utils\\config.ini\nINFO     test_executor:test_executor.py:152 \u539f\u59cb\u914d\u7f6e\u5185\u5bb9: {&amp;#x27;browser&amp;#x27;: &amp;#x27;chrome&amp;#x27;, &amp;#x27;headless&amp;#x27;: False, &amp;#x27;use_webdriver_manager&amp;#x27;: False, &amp;#x27;implicit_wait&amp;#x27;: 8, &amp;#x27;window_size&amp;#x27;: &amp;#x27;1920,1080&amp;#x27;, &amp;#x27;webdriver_dir&amp;#x27;: &amp;#x27;webdrivers&amp;#x27;}\nINFO     test_executor:test_executor.py:170 \u6700\u7ec8\u6d4f\u89c8\u5668\u914d\u7f6e: {&amp;#x27;browser&amp;#x27;: &amp;#x27;chrome&amp;#x27;, &amp;#x27;headless&amp;#x27;: False, &amp;#x27;use_webdriver_manager&amp;#x27;: False, &amp;#x27;implicit_wait&amp;#x27;: 8, &amp;#x27;window_size&amp;#x27;: &amp;#x27;1920,1080&amp;#x27;, &amp;#x27;webdriver_dir&amp;#x27;: &amp;#x27;webdrivers&amp;#x27;}\nINFO     utils.webdriver_manager:webdriver_manager.py:97 \u521b\u5efa chrome \u6d4f\u89c8\u5668\u9a71\u52a8 (headless: False, \u4f7f\u7528webdriver_manager: False)\nINFO     utils.webdriver_manager:webdriver_manager.py:151 \u4f7f\u7528\u7cfb\u7edf PATH \u4e2d\u7684 ChromeDriver\nINFO     utils.webdriver_manager:webdriver_manager.py:118 \u6210\u529f\u521b\u5efa chrome \u6d4f\u89c8\u5668\u9a71\u52a8\nINFO     test_executor:test_executor.py:361 \u6253\u5f00\u57fa\u7840URL: https://vntg-test.pammsystem.com\n\n------------------------------ Captured log call -------------------------------\nINFO     test_executor:test_executor.py:518 \u5f00\u59cb\u6267\u884c\u6d4b\u8bd5\u7528\u4f8b: test001\uff0c\u91cd\u8bd5\u914d\u7f6e: 0\uff0c\u91cd\u65b0\u6253\u5f00URL: False\nINFO     test_executor:test_executor.py:448 \u5f00\u59cb\u6267\u884c\u6d4b\u8bd5\u7528\u4f8b\u5c1d\u8bd5 1: test001 - \u767b\u5f55\u6d4b\u8bd5\nINFO     page_objects.base_page:base_page.py:709 \u6267\u884c\u6b65\u9aa4: \u8f93\u5165\u7528\u6237\u540d, \u7c7b\u578b: S1, \u5b9a\u4f4d: id=&amp;quot;username&amp;quot;, \u6570\u636e: vntg_admin\nINFO     page_objects.base_page:base_page.py:714 \u6b65\u9aa4\u6267\u884c\u524d\u7b49\u5f85 2 \u79d2\nINFO     page_objects.base_page:base_page.py:872 \u6b65\u9aa4\u6267\u884c\u6210\u529f: \u8f93\u5165\u7528\u6237\u540d\nINFO     page_objects.base_page:base_page.py:709 \u6267\u884c\u6b65\u9aa4: \u8f93\u5165\u5bc6\u7801, \u7c7b\u578b: S1, \u5b9a\u4f4d: id=&amp;quot;password&amp;quot;, \u6570\u636e: 4jX2Ex!AtfGJ\nINFO     page_objects.base_page:base_page.py:714 \u6b65\u9aa4\u6267\u884c\u524d\u7b49\u5f85 2 \u79d2\nINFO     page_objects.base_page:base_page.py:872 \u6b65\u9aa4\u6267\u884c\u6210\u529f: \u8f93\u5165\u5bc6\u7801\nINFO     page_objects.base_page:base_page.py:709 \u6267\u884c\u6b65\u9aa4: \u70b9\u51fb\u767b\u5f55, \u7c7b\u578b: S2, \u5b9a\u4f4d: XPATH=&amp;quot;//button[text()=&amp;#x27;Log in&amp;#x27;]&amp;quot;, \u6570\u636e: \nINFO     page_objects.base_page:base_page.py:714 \u6b65\u9aa4\u6267\u884c\u524d\u7b49\u5f85 2 \u79d2\nINFO     page_objects.base_page:base_page.py:872 \u6b65\u9aa4\u6267\u884c\u6210\u529f: \u70b9\u51fb\u767b\u5f55\nINFO     page_objects.base_page:base_page.py:709 \u6267\u884c\u6b65\u9aa4: \u7b49\u5f85\u9875\u9762\u52a0\u8f7d, \u7c7b\u578b: S5, \u5b9a\u4f4d: , \u6570\u636e: 2\nINFO     page_objects.base_page:base_page.py:714 \u6b65\u9aa4\u6267\u884c\u524d\u7b49\u5f85 2 \u79d2\nINFO     page_objects.base_page:base_page.py:734 \u6267\u884c\u663e\u5f0f\u7b49\u5f85 2 \u79d2\nINFO     page_objects.base_page:base_page.py:872 \u6b65\u9aa4\u6267\u884c\u6210\u529f: \u7b49\u5f85\u9875\u9762\u52a0\u8f7d\nINFO     test_executor:test_executor.py:477 \u6d4b\u8bd5\u7528\u4f8b\u6267\u884c\u5b8c\u6210: test001\nINFO     test_executor:test_executor.py:556 \u6d4b\u8bd5\u7528\u4f8b test001 \u5728\u7b2c 1 \u6b21\u5c1d\u8bd5\u4e2d\u6267\u884c\u6210\u529f\nINFO     test_executor:test_executor.py:230 \u7528\u4f8b test001 \u7ed3\u679c\u5df2\u6dfb\u52a0\u5230\u62a5\u544a\n\n&#34;}], &#34;ui_automation/test_executor.py::TestUIAutomation::test_execute_case[test_case1]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;ui_automation/test_executor.py::TestUIAutomation::test_execute_case[test_case1]&#34;, &#34;duration&#34;: &#34;00:00:31&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;ui_automation/test_executor.py::TestUIAutomation::test_execute_case[test_case1]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:31&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;------------------------------ Captured log call -------------------------------\nINFO     test_executor:test_executor.py:518 \u5f00\u59cb\u6267\u884c\u6d4b\u8bd5\u7528\u4f8b: test002\uff0c\u91cd\u8bd5\u914d\u7f6e: 2\uff0c\u91cd\u65b0\u6253\u5f00URL: True\nINFO     test_executor:test_executor.py:522 \u7528\u4f8b test002 \u914d\u7f6e\u4e3a\u91cd\u65b0\u6253\u5f00\u57fa\u7840URL\nINFO     test_executor:test_executor.py:405 \u91cd\u65b0\u6253\u5f00\u57fa\u7840URL: https://vntg-test.pammsystem.com\nINFO     test_executor:test_executor.py:448 \u5f00\u59cb\u6267\u884c\u6d4b\u8bd5\u7528\u4f8b\u5c1d\u8bd5 1: test002 - \u641c\u7d22\u6d4b\u8bd5\nINFO     page_objects.base_page:base_page.py:709 \u6267\u884c\u6b65\u9aa4: \u70b9\u51fbmoney managers, \u7c7b\u578b: S2, \u5b9a\u4f4d: css=svg[data-icon=&amp;quot;hand-holding-dollar&amp;quot;], \u6570\u636e: \nINFO     page_objects.base_page:base_page.py:714 \u6b65\u9aa4\u6267\u884c\u524d\u7b49\u5f85 2 \u79d2\nINFO     page_objects.base_page:base_page.py:872 \u6b65\u9aa4\u6267\u884c\u6210\u529f: \u70b9\u51fbmoney managers\nINFO     page_objects.base_page:base_page.py:709 \u6267\u884c\u6b65\u9aa4: \u8f93\u5165\u641c\u7d22, \u7c7b\u578b: S1, \u5b9a\u4f4d: XPATH=&amp;quot;//input[@class=&amp;#x27;search-input form-control form-control-sm&amp;#x27;]&amp;quot;, \u6570\u636e: 743013\nINFO     page_objects.base_page:base_page.py:714 \u6b65\u9aa4\u6267\u884c\u524d\u7b49\u5f85 2 \u79d2\nINFO     page_objects.base_page:base_page.py:872 \u6b65\u9aa4\u6267\u884c\u6210\u529f: \u8f93\u5165\u641c\u7d22\nINFO     page_objects.base_page:base_page.py:709 \u6267\u884c\u6b65\u9aa4: \u7b49\u5f85\u9875\u9762\u52a0\u8f7d, \u7c7b\u578b: S5, \u5b9a\u4f4d: , \u6570\u636e: 2\nINFO     page_objects.base_page:base_page.py:714 \u6b65\u9aa4\u6267\u884c\u524d\u7b49\u5f85 2 \u79d2\nINFO     page_objects.base_page:base_page.py:734 \u6267\u884c\u663e\u5f0f\u7b49\u5f85 2 \u79d2\nINFO     page_objects.base_page:base_page.py:872 \u6b65\u9aa4\u6267\u884c\u6210\u529f: \u7b49\u5f85\u9875\u9762\u52a0\u8f7d\nINFO     test_executor:test_executor.py:477 \u6d4b\u8bd5\u7528\u4f8b\u6267\u884c\u5b8c\u6210: test002\nINFO     test_executor:test_executor.py:556 \u6d4b\u8bd5\u7528\u4f8b test002 \u5728\u7b2c 1 \u6b21\u5c1d\u8bd5\u4e2d\u6267\u884c\u6210\u529f\nINFO     test_executor:test_executor.py:230 \u7528\u4f8b test002 \u7ed3\u679c\u5df2\u6dfb\u52a0\u5230\u62a5\u544a\n\n&#34;}], &#34;ui_automation/test_executor.py::TestUIAutomation::test_execute_case[test_case2]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Failed&#34;, &#34;testId&#34;: &#34;ui_automation/test_executor.py::TestUIAutomation::test_execute_case[test_case2]&#34;, &#34;duration&#34;: &#34;00:01:16&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Failed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;ui_automation/test_executor.py::TestUIAutomation::test_execute_case[test_case2]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:01:16&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;self = &amp;lt;test_executor.TestUIAutomation object at 0x000001BB90A0B820&amp;gt;\ntest_case = {&amp;#x27;id&amp;#x27;: &amp;#x27;test003&amp;#x27;, &amp;#x27;module&amp;#x27;: &amp;#x27;\u5bfc\u822a&amp;#x27;, &amp;#x27;name&amp;#x27;: &amp;#x27;\u5bfc\u822a\u6d4b\u8bd5&amp;#x27;, &amp;#x27;poststeps&amp;#x27;: [], ...}\nrequest = &amp;lt;FixtureRequest for &amp;lt;Function test_execute_case[test_case2]&amp;gt;&amp;gt;\n\n    @pytest.mark.parametrize(&amp;quot;test_case&amp;quot;, test_job_data[&amp;#x27;test_cases&amp;#x27;])\n    def test_execute_case(self, test_case, request):\n        &amp;quot;&amp;quot;&amp;quot;\u4f7f\u7528pytest\u53c2\u6570\u5316\u6267\u884c\u6240\u6709\u6d4b\u8bd5\u7528\u4f8b&amp;quot;&amp;quot;&amp;quot;\n        test_cases = test_job_data[&amp;#x27;test_cases&amp;#x27;]\n        current_index = test_cases.index(test_case)\n        has_next_case = current_index &amp;lt; len(test_cases) - 1\n    \n        # \u7b80\u5316\u8c03\u7528\uff0c\u6240\u6709\u903b\u8f91\u5728 execute_test_case \u5185\u90e8\u5904\u7406\n&amp;gt;       self.executor.execute_test_case(\n            test_job_data,\n            test_case,\n            has_next_case=has_next_case\n        )\n\nui_automation\\test_executor.py:751: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nui_automation\\test_executor.py:596: in execute_test_case\n    raise last_exception\nui_automation\\test_executor.py:554: in execute_test_case\n    success = self._execute_single_test_attempt(job_data, test_case, attempt)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nui_automation\\test_executor.py:467: in _execute_single_test_attempt\n    self.base_page.execute_step(step, self.test_data)\nui_automation\\page_objects\\base_page.py:723: in execute_step\n    element = self.wait_for_element_clickable(locate_ele, element_timeout)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nui_automation\\page_objects\\base_page.py:38: in wait_for_element_clickable\n    return WebDriverWait(self.driver, timeout).until(\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nself = &amp;lt;selenium.webdriver.support.wait.WebDriverWait (session=&amp;quot;354a2511287153fc9e943adc4e8305e7&amp;quot;)&amp;gt;\nmethod = &amp;lt;function element_to_be_clickable.&amp;lt;locals&amp;gt;._predicate at 0x000001BB8DB93BA0&amp;gt;\nmessage = &amp;#x27;&amp;#x27;\n\n    def until(self, method: Callable[[D], Union[Literal[False], T]], message: str = &amp;quot;&amp;quot;) -&amp;gt; T:\n        &amp;quot;&amp;quot;&amp;quot;Wait until the method returns a value that is not False.\n    \n        Calls the method provided with the driver as an argument until the\n        return value does not evaluate to ``False``.\n    \n        Parameters:\n        -----------\n        method: callable(WebDriver)\n            - A callable object that takes a WebDriver instance as an argument.\n    \n        message: str\n            - Optional message for :exc:`TimeoutException`\n    \n        Return:\n        -------\n        object: T\n            - The result of the last call to `method`\n    \n        Raises:\n        -------\n        TimeoutException\n            - If &amp;#x27;method&amp;#x27; does not return a truthy value within the WebDriverWait\n            object&amp;#x27;s timeout\n    \n        Example:\n        --------\n        &amp;gt;&amp;gt;&amp;gt; from selenium.webdriver.common.by import By\n        &amp;gt;&amp;gt;&amp;gt; from selenium.webdriver.support.ui import WebDriverWait\n        &amp;gt;&amp;gt;&amp;gt; from selenium.webdriver.support import expected_conditions as EC\n    \n        # Wait until an element is visible on the page\n        &amp;gt;&amp;gt;&amp;gt; wait = WebDriverWait(driver, 10)\n        &amp;gt;&amp;gt;&amp;gt; element = wait.until(EC.visibility_of_element_located((By.ID, &amp;quot;exampleId&amp;quot;)))\n        &amp;gt;&amp;gt;&amp;gt; print(element.text)\n        &amp;quot;&amp;quot;&amp;quot;\n        screen = None\n        stacktrace = None\n    \n        end_time = time.monotonic() + self._timeout\n        while True:\n            try:\n                value = method(self._driver)\n                if value:\n                    return value\n            except self._ignored_exceptions as exc:\n                screen = getattr(exc, &amp;quot;screen&amp;quot;, None)\n                stacktrace = getattr(exc, &amp;quot;stacktrace&amp;quot;, None)\n            if time.monotonic() &amp;gt; end_time:\n                break\n            time.sleep(self._poll)\n&amp;gt;       raise TimeoutException(message, screen, stacktrace)\nE       selenium.common.exceptions.TimeoutException: Message: \nE       Stacktrace:\nE       \tGetHandleVerifier [0x0x7ff71f54e9e5+80021]\nE       \tGetHandleVerifier [0x0x7ff71f54ea40+80112]\nE       \t(No symbol) [0x0x7ff71f2d060f]\nE       \t(No symbol) [0x0x7ff71f328854]\nE       \t(No symbol) [0x0x7ff71f328b1c]\nE       \t(No symbol) [0x0x7ff71f37c927]\nE       \t(No symbol) [0x0x7ff71f35126f]\nE       \t(No symbol) [0x0x7ff71f37968a]\nE       \t(No symbol) [0x0x7ff71f351003]\nE       \t(No symbol) [0x0x7ff71f3195d1]\nE       \t(No symbol) [0x0x7ff71f31a3f3]\nE       \tGetHandleVerifier [0x0x7ff71f80dd8d+2960445]\nE       \tGetHandleVerifier [0x0x7ff71f80804a+2936570]\nE       \tGetHandleVerifier [0x0x7ff71f828a87+3070263]\nE       \tGetHandleVerifier [0x0x7ff71f5684ce+185214]\nE       \tGetHandleVerifier [0x0x7ff71f56ff1f+216527]\nE       \tGetHandleVerifier [0x0x7ff71f557c24+117460]\nE       \tGetHandleVerifier [0x0x7ff71f557ddf+117903]\nE       \tGetHandleVerifier [0x0x7ff71f53dcb8+11112]\nE       \tBaseThreadInitThunk [0x0x7ffe4b45e8d7+23]\nE       \tRtlUserThreadStart [0x0x7ffe4c1cc53c+44]\n\nC:\\Users\\SZLD\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\selenium\\webdriver\\support\\wait.py:138: TimeoutException\n\n------------------------------ Captured log call -------------------------------\nINFO     test_executor:test_executor.py:518 \u5f00\u59cb\u6267\u884c\u6d4b\u8bd5\u7528\u4f8b: test003\uff0c\u91cd\u8bd5\u914d\u7f6e: 1\uff0c\u91cd\u65b0\u6253\u5f00URL: False\nINFO     test_executor:test_executor.py:448 \u5f00\u59cb\u6267\u884c\u6d4b\u8bd5\u7528\u4f8b\u5c1d\u8bd5 1: test003 - \u5bfc\u822a\u6d4b\u8bd5\nINFO     page_objects.base_page:base_page.py:709 \u6267\u884c\u6b65\u9aa4: \u70b9\u51fb\u4eea\u8868\u677f, \u7c7b\u578b: S2, \u5b9a\u4f4d: css=svg[data-icon=&amp;quot;chart-line&amp;quot;], \u6570\u636e: \nINFO     page_objects.base_page:base_page.py:714 \u6b65\u9aa4\u6267\u884c\u524d\u7b49\u5f85 2 \u79d2\nERROR    page_objects.base_page:base_page.py:876 \u6b65\u9aa4\u6267\u884c\u5931\u8d25: \u70b9\u51fb\u4eea\u8868\u677f, \u9519\u8bef: Message: \nStacktrace:\n\tGetHandleVerifier [0x0x7ff71f54e9e5+80021]\n\tGetHandleVerifier [0x0x7ff71f54ea40+80112]\n\t(No symbol) [0x0x7ff71f2d060f]\n\t(No symbol) [0x0x7ff71f328854]\n\t(No symbol) [0x0x7ff71f328b1c]\n\t(No symbol) [0x0x7ff71f37c927]\n\t(No symbol) [0x0x7ff71f35126f]\n\t(No symbol) [0x0x7ff71f37968a]\n\t(No symbol) [0x0x7ff71f351003]\n\t(No symbol) [0x0x7ff71f3195d1]\n\t(No symbol) [0x0x7ff71f31a3f3]\n\tGetHandleVerifier [0x0x7ff71f80dd8d+2960445]\n\tGetHandleVerifier [0x0x7ff71f80804a+2936570]\n\tGetHandleVerifier [0x0x7ff71f828a87+3070263]\n\tGetHandleVerifier [0x0x7ff71f5684ce+185214]\n\tGetHandleVerifier [0x0x7ff71f56ff1f+216527]\n\tGetHandleVerifier [0x0x7ff71f557c24+117460]\n\tGetHandleVerifier [0x0x7ff71f557ddf+117903]\n\tGetHandleVerifier [0x0x7ff71f53dcb8+11112]\n\tBaseThreadInitThunk [0x0x7ffe4b45e8d7+23]\n\tRtlUserThreadStart [0x0x7ffe4c1cc53c+44]\n\nINFO     page_objects.base_page:base_page.py:398 \u622a\u56fe\u4fdd\u5b58: screenshots\\error_\u70b9\u51fb\u4eea\u8868\u677f.png\nERROR    test_executor:test_executor.py:481 \u6d4b\u8bd5\u7528\u4f8b\u6267\u884c\u5931\u8d25 (\u5c1d\u8bd5 1): test003, \u9519\u8bef: Message: \nStacktrace:\n\tGetHandleVerifier [0x0x7ff71f54e9e5+80021]\n\tGetHandleVerifier [0x0x7ff71f54ea40+80112]\n\t(No symbol) [0x0x7ff71f2d060f]\n\t(No symbol) [0x0x7ff71f328854]\n\t(No symbol) [0x0x7ff71f328b1c]\n\t(No symbol) [0x0x7ff71f37c927]\n\t(No symbol) [0x0x7ff71f35126f]\n\t(No symbol) [0x0x7ff71f37968a]\n\t(No symbol) [0x0x7ff71f351003]\n\t(No symbol) [0x0x7ff71f3195d1]\n\t(No symbol) [0x0x7ff71f31a3f3]\n\tGetHandleVerifier [0x0x7ff71f80dd8d+2960445]\n\tGetHandleVerifier [0x0x7ff71f80804a+2936570]\n\tGetHandleVerifier [0x0x7ff71f828a87+3070263]\n\tGetHandleVerifier [0x0x7ff71f5684ce+185214]\n\tGetHandleVerifier [0x0x7ff71f56ff1f+216527]\n\tGetHandleVerifier [0x0x7ff71f557c24+117460]\n\tGetHandleVerifier [0x0x7ff71f557ddf+117903]\n\tGetHandleVerifier [0x0x7ff71f53dcb8+11112]\n\tBaseThreadInitThunk [0x0x7ffe4b45e8d7+23]\n\tRtlUserThreadStart [0x0x7ffe4c1cc53c+44]\n\nINFO     test_executor:test_executor.py:487 \u9519\u8bef\u622a\u56fe\u5df2\u4fdd\u5b58: logs\\screenshot_error_test003_attempt1_1760620864.png\nWARNING  test_executor:test_executor.py:562 \u6d4b\u8bd5\u7528\u4f8b test003 \u7b2c 1 \u6b21\u5c1d\u8bd5\u5931\u8d25\nINFO     test_executor:test_executor.py:230 \u7528\u4f8b test003 \u7ed3\u679c\u5df2\u6dfb\u52a0\u5230\u62a5\u544a\nINFO     test_executor:test_executor.py:581 \u7b49\u5f85 3 \u79d2\u540e\u91cd\u8bd5...\nINFO     test_executor:test_executor.py:540 \u7b2c 2 \u6b21\u5c1d\u8bd5\uff0c\u91cd\u542f\u6d4f\u89c8\u5668...\nINFO     test_executor:test_executor.py:377 \u5f00\u59cb\u91cd\u542f\u6d4f\u89c8\u5668...\nINFO     utils.webdriver_manager:webdriver_manager.py:239 \u6d4f\u89c8\u5668\u9a71\u52a8\u5df2\u9000\u51fa\nINFO     test_executor:test_executor.py:421 \u6d4f\u89c8\u5668\u9a71\u52a8\u5df2\u9000\u51fa\nINFO     test_executor:test_executor.py:182 \u62a5\u544a\u6587\u4ef6\u5df2\u5b58\u5728\uff0c\u8df3\u8fc7\u521d\u59cb\u5316\nINFO     test_executor:test_executor.py:150 \u8bfb\u53d6\u914d\u7f6e\u6587\u4ef6: D:\\python\\SwiftTestClient\\ui_automation\\utils\\config.ini\nINFO     test_executor:test_executor.py:152 \u539f\u59cb\u914d\u7f6e\u5185\u5bb9: {&amp;#x27;browser&amp;#x27;: &amp;#x27;chrome&amp;#x27;, &amp;#x27;headless&amp;#x27;: False, &amp;#x27;use_webdriver_manager&amp;#x27;: False, &amp;#x27;implicit_wait&amp;#x27;: 8, &amp;#x27;window_size&amp;#x27;: &amp;#x27;1920,1080&amp;#x27;, &amp;#x27;webdriver_dir&amp;#x27;: &amp;#x27;webdrivers&amp;#x27;}\nINFO     test_executor:test_executor.py:170 \u6700\u7ec8\u6d4f\u89c8\u5668\u914d\u7f6e: {&amp;#x27;browser&amp;#x27;: &amp;#x27;chrome&amp;#x27;, &amp;#x27;headless&amp;#x27;: False, &amp;#x27;use_webdriver_manager&amp;#x27;: False, &amp;#x27;implicit_wait&amp;#x27;: 8, &amp;#x27;window_size&amp;#x27;: &amp;#x27;1920,1080&amp;#x27;, &amp;#x27;webdriver_dir&amp;#x27;: &amp;#x27;webdrivers&amp;#x27;}\nINFO     utils.webdriver_manager:webdriver_manager.py:97 \u521b\u5efa chrome \u6d4f\u89c8\u5668\u9a71\u52a8 (headless: False, \u4f7f\u7528webdriver_manager: False)\nINFO     utils.webdriver_manager:webdriver_manager.py:151 \u4f7f\u7528\u7cfb\u7edf PATH \u4e2d\u7684 ChromeDriver\nINFO     utils.webdriver_manager:webdriver_manager.py:118 \u6210\u529f\u521b\u5efa chrome \u6d4f\u89c8\u5668\u9a71\u52a8\nINFO     test_executor:test_executor.py:361 \u6253\u5f00\u57fa\u7840URL: https://vntg-test.pammsystem.com\nINFO     test_executor:test_executor.py:390 \u6d4f\u89c8\u5668\u91cd\u542f\u6210\u529f\uff0c\u603b\u91cd\u542f\u6b21\u6570: 1\nINFO     test_executor:test_executor.py:448 \u5f00\u59cb\u6267\u884c\u6d4b\u8bd5\u7528\u4f8b\u5c1d\u8bd5 2: test003 - \u5bfc\u822a\u6d4b\u8bd5\nINFO     page_objects.base_page:base_page.py:709 \u6267\u884c\u6b65\u9aa4: \u70b9\u51fb\u4eea\u8868\u677f, \u7c7b\u578b: S2, \u5b9a\u4f4d: css=svg[data-icon=&amp;quot;chart-line&amp;quot;], \u6570\u636e: \nINFO     page_objects.base_page:base_page.py:714 \u6b65\u9aa4\u6267\u884c\u524d\u7b49\u5f85 2 \u79d2\nERROR    page_objects.base_page:base_page.py:876 \u6b65\u9aa4\u6267\u884c\u5931\u8d25: \u70b9\u51fb\u4eea\u8868\u677f, \u9519\u8bef: Message: \nStacktrace:\n\tGetHandleVerifier [0x0x7ff71f54e9e5+80021]\n\tGetHandleVerifier [0x0x7ff71f54ea40+80112]\n\t(No symbol) [0x0x7ff71f2d060f]\n\t(No symbol) [0x0x7ff71f328854]\n\t(No symbol) [0x0x7ff71f328b1c]\n\t(No symbol) [0x0x7ff71f37c927]\n\t(No symbol) [0x0x7ff71f35126f]\n\t(No symbol) [0x0x7ff71f37968a]\n\t(No symbol) [0x0x7ff71f351003]\n\t(No symbol) [0x0x7ff71f3195d1]\n\t(No symbol) [0x0x7ff71f31a3f3]\n\tGetHandleVerifier [0x0x7ff71f80dd8d+2960445]\n\tGetHandleVerifier [0x0x7ff71f80804a+2936570]\n\tGetHandleVerifier [0x0x7ff71f828a87+3070263]\n\tGetHandleVerifier [0x0x7ff71f5684ce+185214]\n\tGetHandleVerifier [0x0x7ff71f56ff1f+216527]\n\tGetHandleVerifier [0x0x7ff71f557c24+117460]\n\tGetHandleVerifier [0x0x7ff71f557ddf+117903]\n\tGetHandleVerifier [0x0x7ff71f53dcb8+11112]\n\tBaseThreadInitThunk [0x0x7ffe4b45e8d7+23]\n\tRtlUserThreadStart [0x0x7ffe4c1cc53c+44]\n\nINFO     page_objects.base_page:base_page.py:398 \u622a\u56fe\u4fdd\u5b58: screenshots\\error_\u70b9\u51fb\u4eea\u8868\u677f.png\nERROR    test_executor:test_executor.py:481 \u6d4b\u8bd5\u7528\u4f8b\u6267\u884c\u5931\u8d25 (\u5c1d\u8bd5 2): test003, \u9519\u8bef: Message: \nStacktrace:\n\tGetHandleVerifier [0x0x7ff71f54e9e5+80021]\n\tGetHandleVerifier [0x0x7ff71f54ea40+80112]\n\t(No symbol) [0x0x7ff71f2d060f]\n\t(No symbol) [0x0x7ff71f328854]\n\t(No symbol) [0x0x7ff71f328b1c]\n\t(No symbol) [0x0x7ff71f37c927]\n\t(No symbol) [0x0x7ff71f35126f]\n\t(No symbol) [0x0x7ff71f37968a]\n\t(No symbol) [0x0x7ff71f351003]\n\t(No symbol) [0x0x7ff71f3195d1]\n\t(No symbol) [0x0x7ff71f31a3f3]\n\tGetHandleVerifier [0x0x7ff71f80dd8d+2960445]\n\tGetHandleVerifier [0x0x7ff71f80804a+2936570]\n\tGetHandleVerifier [0x0x7ff71f828a87+3070263]\n\tGetHandleVerifier [0x0x7ff71f5684ce+185214]\n\tGetHandleVerifier [0x0x7ff71f56ff1f+216527]\n\tGetHandleVerifier [0x0x7ff71f557c24+117460]\n\tGetHandleVerifier [0x0x7ff71f557ddf+117903]\n\tGetHandleVerifier [0x0x7ff71f53dcb8+11112]\n\tBaseThreadInitThunk [0x0x7ffe4b45e8d7+23]\n\tRtlUserThreadStart [0x0x7ffe4c1cc53c+44]\n\nINFO     test_executor:test_executor.py:487 \u9519\u8bef\u622a\u56fe\u5df2\u4fdd\u5b58: logs\\screenshot_error_test003_attempt2_1760620918.png\nWARNING  test_executor:test_executor.py:562 \u6d4b\u8bd5\u7528\u4f8b test003 \u7b2c 2 \u6b21\u5c1d\u8bd5\u5931\u8d25\nINFO     test_executor:test_executor.py:226 \u7528\u4f8b test003 \u91cd\u8bd5\u7ed3\u679c\u5df2\u66f4\u65b0\uff0c\u91cd\u8bd5\u6b21\u6570: 1\nINFO     test_executor:test_executor.py:576 \u6d4b\u8bd5\u7528\u4f8b test003 \u5df2\u8fbe\u5230\u6700\u5927\u91cd\u8bd5\u6b21\u6570 (1)\n\n---------------------------- Captured log teardown -----------------------------\nINFO     test_executor:test_executor.py:263 \u6d4b\u8bd5\u62a5\u544a\u5df2\u5b8c\u6210: reports\\test_report_20251016_211936.json\nINFO     utils.webdriver_manager:webdriver_manager.py:239 \u6d4f\u89c8\u5668\u9a71\u52a8\u5df2\u9000\u51fa\nINFO     test_executor:test_executor.py:421 \u6d4f\u89c8\u5668\u9a71\u52a8\u5df2\u9000\u51fa&#34;}]}, &#34;renderCollapsed&#34;: [&#34;passed&#34;], &#34;initialSort&#34;: &#34;result&#34;, &#34;title&#34;: &#34;report.html&#34;}"></div>
+    <script>
+      (function(){function r(e,n,t){function o(i,f){if(!n[i]){if(!e[i]){var c="function"==typeof require&&require;if(!f&&c)return c(i,!0);if(u)return u(i,!0);var a=new Error("Cannot find module '"+i+"'");throw a.code="MODULE_NOT_FOUND",a}var p=n[i]={exports:{}};e[i][0].call(p.exports,function(r){var n=e[i][1][r];return o(n||r)},p,p.exports,r,e,n,t)}return n[i].exports}for(var u="function"==typeof require&&require,i=0;i<t.length;i++)o(t[i]);return o}return r})()({1:[function(require,module,exports){
+const { getCollapsedCategory, setCollapsedIds } = require('./storage.js')
+
+class DataManager {
+    setManager(data) {
+        const collapsedCategories = [...getCollapsedCategory(data.renderCollapsed)]
+        const collapsedIds = []
+        const tests = Object.values(data.tests).flat().map((test, index) => {
+            const collapsed = collapsedCategories.includes(test.result.toLowerCase())
+            const id = `test_${index}`
+            if (collapsed) {
+                collapsedIds.push(id)
+            }
+            return {
+                ...test,
+                id,
+                collapsed,
+            }
+        })
+        const dataBlob = { ...data, tests }
+        this.data = { ...dataBlob }
+        this.renderData = { ...dataBlob }
+        setCollapsedIds(collapsedIds)
+    }
+
+    get allData() {
+        return { ...this.data }
+    }
+
+    resetRender() {
+        this.renderData = { ...this.data }
+    }
+
+    setRender(data) {
+        this.renderData.tests = [...data]
+    }
+
+    toggleCollapsedItem(id) {
+        this.renderData.tests = this.renderData.tests.map((test) =>
+            test.id === id ? { ...test, collapsed: !test.collapsed } : test,
+        )
+    }
+
+    set allCollapsed(collapsed) {
+        this.renderData = { ...this.renderData, tests: [...this.renderData.tests.map((test) => (
+            { ...test, collapsed }
+        ))] }
+    }
+
+    get testSubset() {
+        return [...this.renderData.tests]
+    }
+
+    get environment() {
+        return this.renderData.environment
+    }
+
+    get initialSort() {
+        return this.data.initialSort
+    }
+}
+
+module.exports = {
+    manager: new DataManager(),
+}
+
+},{"./storage.js":8}],2:[function(require,module,exports){
+const mediaViewer = require('./mediaviewer.js')
+const templateEnvRow = document.getElementById('template_environment_row')
+const templateResult = document.getElementById('template_results-table__tbody')
+
+function htmlToElements(html) {
+    const temp = document.createElement('template')
+    temp.innerHTML = html
+    return temp.content.childNodes
+}
+
+const find = (selector, elem) => {
+    if (!elem) {
+        elem = document
+    }
+    return elem.querySelector(selector)
+}
+
+const findAll = (selector, elem) => {
+    if (!elem) {
+        elem = document
+    }
+    return [...elem.querySelectorAll(selector)]
+}
+
+const dom = {
+    getStaticRow: (key, value) => {
+        const envRow = templateEnvRow.content.cloneNode(true)
+        const isObj = typeof value === 'object' && value !== null
+        const values = isObj ? Object.keys(value).map((k) => `${k}: ${value[k]}`) : null
+
+        const valuesElement = htmlToElements(
+            values ? `<ul>${values.map((val) => `<li>${val}</li>`).join('')}<ul>` : `<div>${value}</div>`)[0]
+        const td = findAll('td', envRow)
+        td[0].textContent = key
+        td[1].appendChild(valuesElement)
+
+        return envRow
+    },
+    getResultTBody: ({ testId, id, log, extras, resultsTableRow, tableHtml, result, collapsed }) => {
+        const resultBody = templateResult.content.cloneNode(true)
+        resultBody.querySelector('tbody').classList.add(result.toLowerCase())
+        resultBody.querySelector('tbody').id = testId
+        resultBody.querySelector('.collapsible').dataset.id = id
+
+        resultsTableRow.forEach((html) => {
+            const t = document.createElement('template')
+            t.innerHTML = html
+            resultBody.querySelector('.collapsible').appendChild(t.content)
+        })
+
+        if (log) {
+            // Wrap lines starting with "E" with span.error to color those lines red
+            const wrappedLog = log.replace(/^E.*$/gm, (match) => `<span class="error">${match}</span>`)
+            resultBody.querySelector('.log').innerHTML = wrappedLog
+        } else {
+            resultBody.querySelector('.log').remove()
+        }
+
+        if (collapsed) {
+            resultBody.querySelector('.collapsible > td')?.classList.add('collapsed')
+            resultBody.querySelector('.extras-row').classList.add('hidden')
+        } else {
+            resultBody.querySelector('.collapsible > td')?.classList.remove('collapsed')
+        }
+
+        const media = []
+        extras?.forEach(({ name, format_type, content }) => {
+            if (['image', 'video'].includes(format_type)) {
+                media.push({ path: content, name, format_type })
+            }
+
+            if (format_type === 'html') {
+                resultBody.querySelector('.extraHTML').insertAdjacentHTML('beforeend', `<div>${content}</div>`)
+            }
+        })
+        mediaViewer.setup(resultBody, media)
+
+        // Add custom html from the pytest_html_results_table_html hook
+        tableHtml?.forEach((item) => {
+            resultBody.querySelector('td[class="extra"]').insertAdjacentHTML('beforeend', item)
+        })
+
+        return resultBody
+    },
+}
+
+module.exports = {
+    dom,
+    htmlToElements,
+    find,
+    findAll,
+}
+
+},{"./mediaviewer.js":6}],3:[function(require,module,exports){
+const { manager } = require('./datamanager.js')
+const { doSort } = require('./sort.js')
+const storageModule = require('./storage.js')
+
+const getFilteredSubSet = (filter) =>
+    manager.allData.tests.filter(({ result }) => filter.includes(result.toLowerCase()))
+
+const doInitFilter = () => {
+    const currentFilter = storageModule.getVisible()
+    const filteredSubset = getFilteredSubSet(currentFilter)
+    manager.setRender(filteredSubset)
+}
+
+const doFilter = (type, show) => {
+    if (show) {
+        storageModule.showCategory(type)
+    } else {
+        storageModule.hideCategory(type)
+    }
+
+    const currentFilter = storageModule.getVisible()
+    const filteredSubset = getFilteredSubSet(currentFilter)
+    manager.setRender(filteredSubset)
+
+    const sortColumn = storageModule.getSort()
+    doSort(sortColumn, true)
+}
+
+module.exports = {
+    doFilter,
+    doInitFilter,
+}
+
+},{"./datamanager.js":1,"./sort.js":7,"./storage.js":8}],4:[function(require,module,exports){
+const { redraw, bindEvents, renderStatic } = require('./main.js')
+const { doInitFilter } = require('./filter.js')
+const { doInitSort } = require('./sort.js')
+const { manager } = require('./datamanager.js')
+const data = JSON.parse(document.getElementById('data-container').dataset.jsonblob)
+
+function init() {
+    manager.setManager(data)
+    doInitFilter()
+    doInitSort()
+    renderStatic()
+    redraw()
+    bindEvents()
+}
+
+init()
+
+},{"./datamanager.js":1,"./filter.js":3,"./main.js":5,"./sort.js":7}],5:[function(require,module,exports){
+const { dom, find, findAll } = require('./dom.js')
+const { manager } = require('./datamanager.js')
+const { doSort } = require('./sort.js')
+const { doFilter } = require('./filter.js')
+const {
+    getVisible,
+    getCollapsedIds,
+    setCollapsedIds,
+    getSort,
+    getSortDirection,
+    possibleFilters,
+} = require('./storage.js')
+
+const removeChildren = (node) => {
+    while (node.firstChild) {
+        node.removeChild(node.firstChild)
+    }
+}
+
+const renderStatic = () => {
+    const renderEnvironmentTable = () => {
+        const environment = manager.environment
+        const rows = Object.keys(environment).map((key) => dom.getStaticRow(key, environment[key]))
+        const table = document.getElementById('environment')
+        removeChildren(table)
+        rows.forEach((row) => table.appendChild(row))
+    }
+    renderEnvironmentTable()
+}
+
+const addItemToggleListener = (elem) => {
+    elem.addEventListener('click', ({ target }) => {
+        const id = target.parentElement.dataset.id
+        manager.toggleCollapsedItem(id)
+
+        const collapsedIds = getCollapsedIds()
+        if (collapsedIds.includes(id)) {
+            const updated = collapsedIds.filter((item) => item !== id)
+            setCollapsedIds(updated)
+        } else {
+            collapsedIds.push(id)
+            setCollapsedIds(collapsedIds)
+        }
+        redraw()
+    })
+}
+
+const renderContent = (tests) => {
+    const sortAttr = getSort(manager.initialSort)
+    const sortAsc = JSON.parse(getSortDirection())
+    const rows = tests.map(dom.getResultTBody)
+    const table = document.getElementById('results-table')
+    const tableHeader = document.getElementById('results-table-head')
+
+    const newTable = document.createElement('table')
+    newTable.id = 'results-table'
+
+    // remove all sorting classes and set the relevant
+    findAll('.sortable', tableHeader).forEach((elem) => elem.classList.remove('asc', 'desc'))
+    tableHeader.querySelector(`.sortable[data-column-type="${sortAttr}"]`)?.classList.add(sortAsc ? 'desc' : 'asc')
+    newTable.appendChild(tableHeader)
+
+    if (!rows.length) {
+        const emptyTable = document.getElementById('template_results-table__body--empty').content.cloneNode(true)
+        newTable.appendChild(emptyTable)
+    } else {
+        rows.forEach((row) => {
+            if (!!row) {
+                findAll('.collapsible td:not(.col-links', row).forEach(addItemToggleListener)
+                find('.logexpander', row).addEventListener('click',
+                    (evt) => evt.target.parentNode.classList.toggle('expanded'),
+                )
+                newTable.appendChild(row)
+            }
+        })
+    }
+
+    table.replaceWith(newTable)
+}
+
+const renderDerived = () => {
+    const currentFilter = getVisible()
+    possibleFilters.forEach((result) => {
+        const input = document.querySelector(`input[data-test-result="${result}"]`)
+        input.checked = currentFilter.includes(result)
+    })
+}
+
+const bindEvents = () => {
+    const filterColumn = (evt) => {
+        const { target: element } = evt
+        const { testResult } = element.dataset
+
+        doFilter(testResult, element.checked)
+        const collapsedIds = getCollapsedIds()
+        const updated = manager.renderData.tests.map((test) => {
+            return {
+                ...test,
+                collapsed: collapsedIds.includes(test.id),
+            }
+        })
+        manager.setRender(updated)
+        redraw()
+    }
+
+    const header = document.getElementById('environment-header')
+    header.addEventListener('click', () => {
+        const table = document.getElementById('environment')
+        table.classList.toggle('hidden')
+        header.classList.toggle('collapsed')
+    })
+
+    findAll('input[name="filter_checkbox"]').forEach((elem) => {
+        elem.addEventListener('click', filterColumn)
+    })
+
+    findAll('.sortable').forEach((elem) => {
+        elem.addEventListener('click', (evt) => {
+            const { target: element } = evt
+            const { columnType } = element.dataset
+            doSort(columnType)
+            redraw()
+        })
+    })
+
+    document.getElementById('show_all_details').addEventListener('click', () => {
+        manager.allCollapsed = false
+        setCollapsedIds([])
+        redraw()
+    })
+    document.getElementById('hide_all_details').addEventListener('click', () => {
+        manager.allCollapsed = true
+        const allIds = manager.renderData.tests.map((test) => test.id)
+        setCollapsedIds(allIds)
+        redraw()
+    })
+}
+
+const redraw = () => {
+    const { testSubset } = manager
+
+    renderContent(testSubset)
+    renderDerived()
+}
+
+module.exports = {
+    redraw,
+    bindEvents,
+    renderStatic,
+}
+
+},{"./datamanager.js":1,"./dom.js":2,"./filter.js":3,"./sort.js":7,"./storage.js":8}],6:[function(require,module,exports){
+class MediaViewer {
+    constructor(assets) {
+        this.assets = assets
+        this.index = 0
+    }
+
+    nextActive() {
+        this.index = this.index === this.assets.length - 1 ? 0 : this.index + 1
+        return [this.activeFile, this.index]
+    }
+
+    prevActive() {
+        this.index = this.index === 0 ? this.assets.length - 1 : this.index -1
+        return [this.activeFile, this.index]
+    }
+
+    get currentIndex() {
+        return this.index
+    }
+
+    get activeFile() {
+        return this.assets[this.index]
+    }
+}
+
+
+const setup = (resultBody, assets) => {
+    if (!assets.length) {
+        resultBody.querySelector('.media').classList.add('hidden')
+        return
+    }
+
+    const mediaViewer = new MediaViewer(assets)
+    const container = resultBody.querySelector('.media-container')
+    const leftArrow = resultBody.querySelector('.media-container__nav--left')
+    const rightArrow = resultBody.querySelector('.media-container__nav--right')
+    const mediaName = resultBody.querySelector('.media__name')
+    const counter = resultBody.querySelector('.media__counter')
+    const imageEl = resultBody.querySelector('img')
+    const sourceEl = resultBody.querySelector('source')
+    const videoEl = resultBody.querySelector('video')
+
+    const setImg = (media, index) => {
+        if (media?.format_type === 'image') {
+            imageEl.src = media.path
+
+            imageEl.classList.remove('hidden')
+            videoEl.classList.add('hidden')
+        } else if (media?.format_type === 'video') {
+            sourceEl.src = media.path
+
+            videoEl.classList.remove('hidden')
+            imageEl.classList.add('hidden')
+        }
+
+        mediaName.innerText = media?.name
+        counter.innerText = `${index + 1} / ${assets.length}`
+    }
+    setImg(mediaViewer.activeFile, mediaViewer.currentIndex)
+
+    const moveLeft = () => {
+        const [media, index] = mediaViewer.prevActive()
+        setImg(media, index)
+    }
+    const doRight = () => {
+        const [media, index] = mediaViewer.nextActive()
+        setImg(media, index)
+    }
+    const openImg = () => {
+        window.open(mediaViewer.activeFile.path, '_blank')
+    }
+    if (assets.length === 1) {
+        container.classList.add('media-container--fullscreen')
+    } else {
+        leftArrow.addEventListener('click', moveLeft)
+        rightArrow.addEventListener('click', doRight)
+    }
+    imageEl.addEventListener('click', openImg)
+}
+
+module.exports = {
+    setup,
+}
+
+},{}],7:[function(require,module,exports){
+const { manager } = require('./datamanager.js')
+const storageModule = require('./storage.js')
+
+const genericSort = (list, key, ascending, customOrder) => {
+    let sorted
+    if (customOrder) {
+        sorted = list.sort((a, b) => {
+            const aValue = a.result.toLowerCase()
+            const bValue = b.result.toLowerCase()
+
+            const aIndex = customOrder.findIndex((item) => item.toLowerCase() === aValue)
+            const bIndex = customOrder.findIndex((item) => item.toLowerCase() === bValue)
+
+            // Compare the indices to determine the sort order
+            return aIndex - bIndex
+        })
+    } else {
+        sorted = list.sort((a, b) => a[key] === b[key] ? 0 : a[key] > b[key] ? 1 : -1)
+    }
+
+    if (ascending) {
+        sorted.reverse()
+    }
+    return sorted
+}
+
+const durationSort = (list, ascending) => {
+    const parseDuration = (duration) => {
+        if (duration.includes(':')) {
+            // If it's in the format "HH:mm:ss"
+            const [hours, minutes, seconds] = duration.split(':').map(Number)
+            return (hours * 3600 + minutes * 60 + seconds) * 1000
+        } else {
+            // If it's in the format "nnn ms"
+            return parseInt(duration)
+        }
+    }
+    const sorted = list.sort((a, b) => parseDuration(a['duration']) - parseDuration(b['duration']))
+    if (ascending) {
+        sorted.reverse()
+    }
+    return sorted
+}
+
+const doInitSort = () => {
+    const type = storageModule.getSort(manager.initialSort)
+    const ascending = storageModule.getSortDirection()
+    const list = manager.testSubset
+    const initialOrder = ['Error', 'Failed', 'Rerun', 'XFailed', 'XPassed', 'Skipped', 'Passed']
+
+    storageModule.setSort(type)
+    storageModule.setSortDirection(ascending)
+
+    if (type?.toLowerCase() === 'original') {
+        manager.setRender(list)
+    } else {
+        let sortedList
+        switch (type) {
+        case 'duration':
+            sortedList = durationSort(list, ascending)
+            break
+        case 'result':
+            sortedList = genericSort(list, type, ascending, initialOrder)
+            break
+        default:
+            sortedList = genericSort(list, type, ascending)
+            break
+        }
+        manager.setRender(sortedList)
+    }
+}
+
+const doSort = (type, skipDirection) => {
+    const newSortType = storageModule.getSort(manager.initialSort) !== type
+    const currentAsc = storageModule.getSortDirection()
+    let ascending
+    if (skipDirection) {
+        ascending = currentAsc
+    } else {
+        ascending = newSortType ? false : !currentAsc
+    }
+    storageModule.setSort(type)
+    storageModule.setSortDirection(ascending)
+
+    const list = manager.testSubset
+    const sortedList = type === 'duration' ? durationSort(list, ascending) : genericSort(list, type, ascending)
+    manager.setRender(sortedList)
+}
+
+module.exports = {
+    doInitSort,
+    doSort,
+}
+
+},{"./datamanager.js":1,"./storage.js":8}],8:[function(require,module,exports){
+const possibleFilters = [
+    'passed',
+    'skipped',
+    'failed',
+    'error',
+    'xfailed',
+    'xpassed',
+    'rerun',
+]
+
+const getVisible = () => {
+    const url = new URL(window.location.href)
+    const settings = new URLSearchParams(url.search).get('visible')
+    const lower = (item) => {
+        const lowerItem = item.toLowerCase()
+        if (possibleFilters.includes(lowerItem)) {
+            return lowerItem
+        }
+        return null
+    }
+    return settings === null ?
+        possibleFilters :
+        [...new Set(settings?.split(',').map(lower).filter((item) => item))]
+}
+
+const hideCategory = (categoryToHide) => {
+    const url = new URL(window.location.href)
+    const visibleParams = new URLSearchParams(url.search).get('visible')
+    const currentVisible = visibleParams ? visibleParams.split(',') : [...possibleFilters]
+    const settings = [...new Set(currentVisible)].filter((f) => f !== categoryToHide).join(',')
+
+    url.searchParams.set('visible', settings)
+    window.history.pushState({}, null, unescape(url.href))
+}
+
+const showCategory = (categoryToShow) => {
+    if (typeof window === 'undefined') {
+        return
+    }
+    const url = new URL(window.location.href)
+    const currentVisible = new URLSearchParams(url.search).get('visible')?.split(',').filter(Boolean) ||
+        [...possibleFilters]
+    const settings = [...new Set([categoryToShow, ...currentVisible])]
+    const noFilter = possibleFilters.length === settings.length || !settings.length
+
+    noFilter ? url.searchParams.delete('visible') : url.searchParams.set('visible', settings.join(','))
+    window.history.pushState({}, null, unescape(url.href))
+}
+
+const getSort = (initialSort) => {
+    const url = new URL(window.location.href)
+    let sort = new URLSearchParams(url.search).get('sort')
+    if (!sort) {
+        sort = initialSort || 'result'
+    }
+    return sort
+}
+
+const setSort = (type) => {
+    const url = new URL(window.location.href)
+    url.searchParams.set('sort', type)
+    window.history.pushState({}, null, unescape(url.href))
+}
+
+const getCollapsedCategory = (renderCollapsed) => {
+    let categories
+    if (typeof window !== 'undefined') {
+        const url = new URL(window.location.href)
+        const collapsedItems = new URLSearchParams(url.search).get('collapsed')
+        switch (true) {
+        case !renderCollapsed && collapsedItems === null:
+            categories = ['passed']
+            break
+        case collapsedItems?.length === 0 || /^["']{2}$/.test(collapsedItems):
+            categories = []
+            break
+        case /^all$/.test(collapsedItems) || collapsedItems === null && /^all$/.test(renderCollapsed):
+            categories = [...possibleFilters]
+            break
+        default:
+            categories = collapsedItems?.split(',').map((item) => item.toLowerCase()) || renderCollapsed
+            break
+        }
+    } else {
+        categories = []
+    }
+    return categories
+}
+
+const getSortDirection = () => JSON.parse(sessionStorage.getItem('sortAsc')) || false
+const setSortDirection = (ascending) => sessionStorage.setItem('sortAsc', ascending)
+
+const getCollapsedIds = () => JSON.parse(sessionStorage.getItem('collapsedIds')) || []
+const setCollapsedIds = (list) => sessionStorage.setItem('collapsedIds', JSON.stringify(list))
+
+module.exports = {
+    getVisible,
+    hideCategory,
+    showCategory,
+    getCollapsedIds,
+    setCollapsedIds,
+    getSort,
+    setSort,
+    getSortDirection,
+    setSortDirection,
+    getCollapsedCategory,
+    possibleFilters,
+}
+
+},{}]},{},[4]);
+    </script>
+  </footer>
+</html>

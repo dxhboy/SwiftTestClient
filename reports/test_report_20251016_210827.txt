@@ -1,0 +1,62 @@
+{
+  "environment_info": {
+    "job_id": 3,
+    "job_name": "demo",
+    "project_id": 1,
+    "project_name": "SZ team",
+    "environment_id": 1,
+    "environment_name": "HTM Test",
+    "base_url": "https://vntg-test.pammsystem.com",
+    "browser_config": {
+      "browser": "chrome",
+      "headless": false,
+      "use_webdriver_manager": false,
+      "implicit_wait": 8,
+      "window_size": "1920,1080",
+      "webdriver_dir": "webdrivers"
+    },
+    "start_time": "2025-10-16T21:10:06.183162",
+    "system_info": {
+      "platform": "nt",
+      "working_directory": "D:\\python\\SwiftTestClient"
+    }
+  },
+  "test_execution": {
+    "start_time": "2025-10-16T21:10:06.183173",
+    "end_time": "2025-10-16T21:10:52.689442",
+    "total_cases": 3,
+    "passed_cases": 0,
+    "failed_cases": 1,
+    "browser_restart_count": 1,
+    "final_browser_status": "HEALTHY"
+  },
+  "test_cases": [
+    {
+      "case_id": "test003",
+      "case_name": "导航测试",
+      "module": "导航",
+      "priority": "P1",
+      "start_time": "2025-10-16T21:09:38.597123",
+      "end_time": "2025-10-16T21:10:52.253836",
+      "retry_count": 1,
+      "max_retries": 1,
+      "final_result": "FAILED",
+      "step_results": [
+        {
+          "execution_order": 1,
+          "content": "点击仪表板",
+          "step_type": "S2",
+          "expected_results": "正常点击",
+          "result": "FAILED",
+          "timestamp": "2025-10-16T21:10:52.097820",
+          "error_message": "Message: \nStacktrace:\n\tGetHandleVerifier [0x0x7ff71f54e9e5+80021]\n\tGetHandleVerifier [0x0x7ff71f54ea40+80112]\n\t(No symbol) [0x0x7ff71f2d060f]\n\t(No symbol) [0x0x7ff71f328854]\n\t(No symbol) [0x0x7ff71f328b1c]\n\t(No symbol) [0x0x7ff71f37c927]\n\t(No symbol) [0x0x7ff71f35126f]\n\t(No symbol) [0x0x7ff71f37968a]\n\t(No symbol) [0x0x7ff71f351003]\n\t(No symbol) [0x0x7ff71f3195d1]\n\t(No symbol) [0x0x7ff71f31a3f3]\n\tGetHandleVerifier [0x0x7ff71f80dd8d+2960445]\n\tGetHandleVerifier [0x0x7ff71f80804a+2936570]\n\tGetHandleVerifier [0x0x7ff71f828a87+3070263]\n\tGetHandleVerifier [0x0x7ff71f5684ce+185214]\n\tGetHandleVerifier [0x0x7ff71f56ff1f+216527]\n\tGetHandleVerifier [0x0x7ff71f557c24+117460]\n\tGetHandleVerifier [0x0x7ff71f557ddf+117903]\n\tGetHandleVerifier [0x0x7ff71f53dcb8+11112]\n\tBaseThreadInitThunk [0x0x7ffe4b45e8d7+23]\n\tRtlUserThreadStart [0x0x7ffe4c1cc53c+44]\n",
+          "screenshot_path": "logs\\screenshot_error_test003_attempt2_1760620251.png"
+        }
+      ],
+      "browser_restarts": 1,
+      "error_message": "Message: \nStacktrace:\n\tGetHandleVerifier [0x0x7ff71f54e9e5+80021]\n\tGetHandleVerifier [0x0x7ff71f54ea40+80112]\n\t(No symbol) [0x0x7ff71f2d060f]\n\t(No symbol) [0x0x7ff71f328854]\n\t(No symbol) [0x0x7ff71f328b1c]\n\t(No symbol) [0x0x7ff71f37c927]\n\t(No symbol) [0x0x7ff71f35126f]\n\t(No symbol) [0x0x7ff71f37968a]\n\t(No symbol) [0x0x7ff71f351003]\n\t(No symbol) [0x0x7ff71f3195d1]\n\t(No symbol) [0x0x7ff71f31a3f3]\n\tGetHandleVerifier [0x0x7ff71f80dd8d+2960445]\n\tGetHandleVerifier [0x0x7ff71f80804a+2936570]\n\tGetHandleVerifier [0x0x7ff71f828a87+3070263]\n\tGetHandleVerifier [0x0x7ff71f5684ce+185214]\n\tGetHandleVerifier [0x0x7ff71f56ff1f+216527]\n\tGetHandleVerifier [0x0x7ff71f557c24+117460]\n\tGetHandleVerifier [0x0x7ff71f557ddf+117903]\n\tGetHandleVerifier [0x0x7ff71f53dcb8+11112]\n\tBaseThreadInitThunk [0x0x7ffe4b45e8d7+23]\n\tRtlUserThreadStart [0x0x7ffe4c1cc53c+44]\n",
+      "screenshot_path": "logs\\screenshot_error_test003_attempt2_1760620252.png",
+      "last_attempt_time": "2025-10-16T21:10:52.253826"
+    }
+  ]
+}

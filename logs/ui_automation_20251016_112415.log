@@ -1,0 +1,92 @@
+2025-10-16 11:24:15,711 - root - INFO - 日志系统初始化完成，日志文件: logs\ui_automation_20251016_112415.log
+2025-10-16 11:24:17,637 - root - INFO - 测试会话开始
+2025-10-16 11:24:17,641 - utils.webdriver_manager - INFO - WebDriver 文件将下载到: D:\python\SwiftTestClient\webdrivers
+2025-10-16 11:24:17,641 - utils.webdriver_manager - INFO - 日志文件将保存到: D:\python\SwiftTestClient\logs
+2025-10-16 11:24:17,644 - test_executor - INFO - 读取配置文件: D:\python\SwiftTestClient\ui_automation\utils\config.ini
+2025-10-16 11:24:17,647 - test_executor - INFO - 原始配置内容: {'browser': 'chrome', 'headless': False, 'use_webdriver_manager': False, 'implicit_wait': 8, 'window_size': '1920,1080', 'webdriver_dir': 'webdrivers'}
+2025-10-16 11:24:17,648 - test_executor - INFO - 最终浏览器配置: {'browser': 'chrome', 'headless': False, 'use_webdriver_manager': False, 'implicit_wait': 8, 'window_size': '1920,1080', 'webdriver_dir': 'webdrivers'}
+2025-10-16 11:24:17,648 - utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-16 11:24:17,648 - utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-16 11:24:19,860 - utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-16 11:24:19,863 - test_executor - INFO - 打开基础URL: https://vntg-test.pammsystem.com
+2025-10-16 11:24:45,478 - test_executor - INFO - 开始执行测试用例: test001 - 打开百度
+2025-10-16 11:24:45,478 - page_objects.base_page - INFO - 执行步骤: 输入用户名, 类型: S1, 定位: id="username", 数据: vntg_admin
+2025-10-16 11:24:45,478 - page_objects.base_page - INFO - 步骤执行前等待 2 秒
+2025-10-16 11:24:47,562 - page_objects.base_page - INFO - 步骤执行成功: 输入用户名
+2025-10-16 11:24:47,562 - page_objects.base_page - INFO - 执行步骤: 输入密码, 类型: S1, 定位: id="password", 数据: 4jX2Ex!AtfGJ
+2025-10-16 11:24:47,562 - page_objects.base_page - INFO - 步骤执行前等待 2 秒
+2025-10-16 11:24:49,687 - page_objects.base_page - INFO - 步骤执行成功: 输入密码
+2025-10-16 11:24:49,688 - page_objects.base_page - INFO - 执行步骤: 点击登录, 类型: S2, 定位: XPATH="//button[text()='Log in']", 数据: 4jX2Ex!AtfGJ
+2025-10-16 11:24:49,688 - page_objects.base_page - INFO - 步骤执行前等待 2 秒
+2025-10-16 11:24:51,795 - page_objects.base_page - INFO - 步骤执行成功: 点击登录
+2025-10-16 11:24:51,795 - page_objects.base_page - INFO - 执行步骤: 等待页面加载, 类型: S5, 定位: , 数据: 2
+2025-10-16 11:24:51,795 - page_objects.base_page - INFO - 执行显式等待 2 秒
+2025-10-16 11:24:53,796 - page_objects.base_page - INFO - 步骤执行成功: 等待页面加载
+2025-10-16 11:24:53,796 - test_executor - INFO - 测试用例执行完成: test001
+2025-10-16 11:24:56,757 - utils.webdriver_manager - INFO - 浏览器驱动已退出
+2025-10-16 11:24:56,758 - test_executor - INFO - 浏览器驱动已退出
+2025-10-16 11:24:56,764 - utils.webdriver_manager - INFO - WebDriver 文件将下载到: D:\python\SwiftTestClient\webdrivers
+2025-10-16 11:24:56,764 - utils.webdriver_manager - INFO - 日志文件将保存到: D:\python\SwiftTestClient\logs
+2025-10-16 11:24:56,765 - test_executor - INFO - 读取配置文件: D:\python\SwiftTestClient\ui_automation\utils\config.ini
+2025-10-16 11:24:56,768 - test_executor - INFO - 原始配置内容: {'browser': 'chrome', 'headless': False, 'use_webdriver_manager': False, 'implicit_wait': 8, 'window_size': '1920,1080', 'webdriver_dir': 'webdrivers'}
+2025-10-16 11:24:56,768 - test_executor - INFO - 最终浏览器配置: {'browser': 'chrome', 'headless': False, 'use_webdriver_manager': False, 'implicit_wait': 8, 'window_size': '1920,1080', 'webdriver_dir': 'webdrivers'}
+2025-10-16 11:24:56,768 - utils.webdriver_manager - INFO - 创建 chrome 浏览器驱动 (headless: False, 使用webdriver_manager: False)
+2025-10-16 11:24:56,768 - utils.webdriver_manager - INFO - 使用系统 PATH 中的 ChromeDriver
+2025-10-16 11:24:59,012 - utils.webdriver_manager - INFO - 成功创建 chrome 浏览器驱动
+2025-10-16 11:24:59,014 - test_executor - INFO - 打开基础URL: https://vntg-test.pammsystem.com
+2025-10-16 11:25:01,926 - test_executor - INFO - 开始执行测试用例: test002 - demo
+2025-10-16 11:25:01,926 - page_objects.base_page - INFO - 执行步骤: 点击money managers, 类型: S2, 定位: css=svg[data-icon="hand-holding-dollar"], 数据: vntg_admin
+2025-10-16 11:25:01,927 - page_objects.base_page - INFO - 步骤执行前等待 2 秒
+2025-10-16 11:25:30,112 - page_objects.base_page - ERROR - 步骤执行失败: 点击money managers, 错误: Message: 
+Stacktrace:
+	GetHandleVerifier [0x0x7ff71f54e9e5+80021]
+	GetHandleVerifier [0x0x7ff71f54ea40+80112]
+	(No symbol) [0x0x7ff71f2d060f]
+	(No symbol) [0x0x7ff71f328854]
+	(No symbol) [0x0x7ff71f328b1c]
+	(No symbol) [0x0x7ff71f37c927]
+	(No symbol) [0x0x7ff71f35126f]
+	(No symbol) [0x0x7ff71f37968a]
+	(No symbol) [0x0x7ff71f351003]
+	(No symbol) [0x0x7ff71f3195d1]
+	(No symbol) [0x0x7ff71f31a3f3]
+	GetHandleVerifier [0x0x7ff71f80dd8d+2960445]
+	GetHandleVerifier [0x0x7ff71f80804a+2936570]
+	GetHandleVerifier [0x0x7ff71f828a87+3070263]
+	GetHandleVerifier [0x0x7ff71f5684ce+185214]
+	GetHandleVerifier [0x0x7ff71f56ff1f+216527]
+	GetHandleVerifier [0x0x7ff71f557c24+117460]
+	GetHandleVerifier [0x0x7ff71f557ddf+117903]
+	GetHandleVerifier [0x0x7ff71f53dcb8+11112]
+	BaseThreadInitThunk [0x0x7ffe4b45e8d7+23]
+	RtlUserThreadStart [0x0x7ffe4c1cc53c+44]
+
+2025-10-16 11:25:30,266 - page_objects.base_page - INFO - 截图保存: screenshots\error_点击money_managers.png
+2025-10-16 11:25:30,266 - test_executor - ERROR - 测试用例执行失败: test002, 错误: Message: 
+Stacktrace:
+	GetHandleVerifier [0x0x7ff71f54e9e5+80021]
+	GetHandleVerifier [0x0x7ff71f54ea40+80112]
+	(No symbol) [0x0x7ff71f2d060f]
+	(No symbol) [0x0x7ff71f328854]
+	(No symbol) [0x0x7ff71f328b1c]
+	(No symbol) [0x0x7ff71f37c927]
+	(No symbol) [0x0x7ff71f35126f]
+	(No symbol) [0x0x7ff71f37968a]
+	(No symbol) [0x0x7ff71f351003]
+	(No symbol) [0x0x7ff71f3195d1]
+	(No symbol) [0x0x7ff71f31a3f3]
+	GetHandleVerifier [0x0x7ff71f80dd8d+2960445]
+	GetHandleVerifier [0x0x7ff71f80804a+2936570]
+	GetHandleVerifier [0x0x7ff71f828a87+3070263]
+	GetHandleVerifier [0x0x7ff71f5684ce+185214]
+	GetHandleVerifier [0x0x7ff71f56ff1f+216527]
+	GetHandleVerifier [0x0x7ff71f557c24+117460]
+	GetHandleVerifier [0x0x7ff71f557ddf+117903]
+	GetHandleVerifier [0x0x7ff71f53dcb8+11112]
+	BaseThreadInitThunk [0x0x7ffe4b45e8d7+23]
+	RtlUserThreadStart [0x0x7ffe4c1cc53c+44]
+
+2025-10-16 11:25:30,453 - test_executor - INFO - 错误截图已保存: logs\screenshot_error_test002_1760585130.png
+2025-10-16 11:25:33,761 - utils.webdriver_manager - INFO - 浏览器驱动已退出
+2025-10-16 11:25:33,761 - test_executor - INFO - 浏览器驱动已退出
+2025-10-16 11:25:33,779 - root - INFO - 测试会话结束，退出状态: 1
